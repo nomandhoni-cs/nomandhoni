@@ -12,7 +12,7 @@ const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 
-const title = `Blog — ${SITE_TITLE}`;
+const title = `Blog | ${SITE_TITLE}`;
 const description =
 	'Notes on C++, problem solving, open source software, and building for the web by Abdullah Al Noman.';
 ---

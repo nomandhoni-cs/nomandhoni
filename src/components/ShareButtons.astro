@@ -15,7 +15,7 @@ const { url, title, description = '', compact = false } = Astro.props;
 
 const encodedUrl = encodeURIComponent(url);
 const encodedTitle = encodeURIComponent(title);
-const shareText = encodeURIComponent(description ? `${title} — ${description}` : title);
+const shareText = encodeURIComponent(description ? `${title}: ${description}` : title);
 
 const platforms = [
 	{

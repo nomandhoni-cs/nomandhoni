@@ -12,17 +12,17 @@
 	--bg-subtle: #f6f5f2;
 
 	/* Ink (text) */
-	--ink: #111111;          /* near-black — maximum contrast on white */
+	--ink: #111111;          /* near-black, maximum contrast on white */
 	--muted: #6b6b66;        /* secondary text, still AA on white */
 	--line: #e7e5e0;         /* hairlines & borders */
 
-	/* Single accent — used sparingly for eyebrows, marks, and interaction.
+	/* Single accent, used sparingly for eyebrows, marks, and interaction.
 	   Deepened to ~4.7:1 on white so small accent text still meets WCAG AA. */
 	--accent: #d63a1c;
 	--accent-ink: #ffffff;   /* text/icon on accent fills */
 	--accent-weak: #fbeae5;  /* faint tint for chips/pills */
 
-	/* Type families — Figma font-pairing #3 (Space Mono display + Plus Jakarta Sans body).
+	/* Type families, Figma font-pairing #3 (Space Mono display + Plus Jakarta Sans body).
 	   Loaded via Google Fonts <link> in BaseHead; see there for weights. */
 	--font-heading: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	--font-body: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
@@ -172,7 +172,7 @@ hr {
 	border-top: 1px solid var(--line);
 }
 
-/* Buttons — defined globally so React islands can reuse the same look. */
+/* Buttons, defined globally so React islands can reuse the same look. */
 .btn {
 	display: inline-flex;
 	align-items: center;

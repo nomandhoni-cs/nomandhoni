@@ -1,4 +1,4 @@
-// Central portfolio data — sourced from the attached résumé.
+// Central portfolio data, sourced from the attached résumé.
 // Kept in one module so the landing page, about page, and future pages
 // all render the same facts.
 
@@ -11,6 +11,13 @@ export interface ExperienceItem {
 	repoLabel?: string;
 }
 
+export interface ProjectVideo {
+	id: string;
+	title: string;
+	duration: string;
+	published: string;
+}
+
 export interface ProjectItem {
 	title: string;
 	year: string;
@@ -20,6 +27,7 @@ export interface ProjectItem {
 	tags: string[];
 	href?: string;
 	repo?: string;
+	video?: ProjectVideo;
 }
 
 export interface HackathonItem {
@@ -28,6 +36,7 @@ export interface HackathonItem {
 	event: string;
 	description: string;
 	url?: string;
+	video?: ProjectVideo;
 }
 
 export interface RecognitionItem {
@@ -54,12 +63,14 @@ export const profile = {
 	email: 'alnoman.dhoni@gmail.com',
 	phone: '+880 1567 897084',
 	location: 'Bangladesh',
-	availability: 'Remote / worldwide — the whole earth is my playground.',
+	availability: 'Remote / worldwide, the whole earth is my playground.',
 	website: 'https://creator.blinkeye.app',
 	github: 'https://github.com/nomandhoni-cs',
 	linkedin: 'https://www.linkedin.com/in/nomandhoni',
 	twitter: 'https://twitter.com/nomandhoni',
 	facebook: 'https://www.facebook.com/dhoni.noman',
+	youtube: 'https://www.youtube.com/@NomanDhoni',
+	youtubePlaylist: 'https://www.youtube.com/playlist?list=PLQBAlY10tYmHo_yh5wS0tUeeR5MqoLIPc',
 };
 
 export const experience: ExperienceItem[] = [
@@ -95,24 +106,54 @@ export const experience: ExperienceItem[] = [
 
 export const projects: ProjectItem[] = [
 	{
+		title: 'OneTake',
+		year: '2026',
+		role: 'Founder & Developer',
+		description:
+			'One-take teleprompter + camera studio for iPhone. Write scripts, read from a scrolling prompter while recording, then trim, blade-split, color-grade with 10 LUTs and export in 4K, all offline.',
+		stack: ['SwiftUI', 'SwiftData', 'AVFoundation', 'Core Image'],
+		tags: ['Mobile', 'Product', 'Video'],
+		href: 'https://apps.apple.com/us/app/onetake-teleprompter-studio/id6809885525',
+		repo: 'https://github.com/nomandhoni-cs/OneTake',
+		video: {
+			id: 'y4sinfzWrqA',
+			title: 'Stop Doing 27 Takes: OneTake Teleprompter + Reaction Studio for iPhone',
+			duration: '0:49',
+			published: '2026-09-30',
+		},
+	},
+	{
 		title: 'RateSheet',
 		year: '2025',
 		role: 'Founder & Lead Engineer',
 		description:
-			'Real-time, multi-tenant SaaS for garment-manufacturing production tracking and payroll — a dynamic piece-rate engine with role-based access controls that digitizes manual workflows.',
-		stack: ['Next.js', 'TypeScript', 'Convex', 'Clerk', 'Tailwind CSS'],
+			'Real-time, multi-tenant SaaS for garment-manufacturing production tracking and payroll. A dynamic piece-rate engine with role-based access controls, already live in Bangladeshi garment factories.',
+		stack: ['Next.js', 'TypeScript', 'Convex', 'Clerk', 'Tailwind CSS', 'shadcn/ui'],
 		tags: ['Web', 'Product', 'SaaS'],
+		href: 'https://ratesheet.blinkeye.app',
 		repo: 'https://github.com/nomandhoni-cs/RateSheet',
+		video: {
+			id: 'YRne2Ib5BaM',
+			title: 'RateSheet - The Ultimate Production & Payroll SaaS for Garments Manufacturing',
+			duration: '2:09',
+			published: '2025-09-15',
+		},
 	},
 	{
 		title: 'MyLocalAI',
 		year: '2024',
 		role: 'Creator',
 		description:
-			'On-device AI browser extension built on Gemini Nano — secure local processing and private, localized data storage with no server round-trips.',
+			'On-device AI browser extension built on Gemini Nano. Save notes, generate flashcards, summarize and chat, with secure local processing and no server round-trips.',
 		stack: ['TypeScript', 'React.js', 'Tailwind CSS', 'Chrome AI API'],
 		tags: ['AI', 'Browser', 'Privacy'],
 		repo: 'https://github.com/nomandhoni-cs/MyLocalAI',
+		video: {
+			id: 'Fz8dowiOd3w',
+			title: 'MyLocal AI | The All-in-One AI Tool You Need: Notes, Flashcards, Summaries & More!',
+			duration: '2:47',
+			published: '2024-12-04',
+		},
 	},
 	{
 		title: 'Blink Eye',
@@ -124,13 +165,19 @@ export const projects: ProjectItem[] = [
 		tags: ['Product', 'Desktop', 'Health'],
 		href: 'https://blinkeye.app/en',
 		repo: 'https://github.com/nomandhoni-cs/blink-eye',
+		video: {
+			id: 'wszHM7OWOqI',
+			title: 'Blink Eye - A minimalist eye care reminder app based on 20-20-20 rule.',
+			duration: '0:43',
+			published: '2024-03-17',
+		},
 	},
 	{
 		title: 'better-auth-hono',
 		year: '2024',
 		role: 'Maintainer',
 		description:
-			'Dockerized JWT authentication service adopted by 5+ teams as their auth foundation — standardized security and 40% faster integrations.',
+			'Dockerized JWT authentication service adopted by 5+ teams as their auth foundation, with standardized security and 40% faster integrations.',
 		stack: ['Node.js', 'Hono', 'Docker', 'JWT'],
 		tags: ['Open Source', 'Auth'],
 		repo: 'https://github.com/hexbytedev/better-auth-hono',
@@ -145,6 +192,12 @@ export const hackathons: HackathonItem[] = [
 		description:
 			'Built a location-first product experience that took the top spot in the Google Maps Platform category.',
 		url: 'https://mapsplatform.google.com/',
+		video: {
+			id: 'OVe-Xtk70MM',
+			title: "I Built a Free Tool to Transform Dhaka's Homes & Finances | Atlas Local",
+			duration: '2:10',
+			published: '2025-07-31',
+		},
 	},
 	{
 		title: 'Hackfest 2023',

@@ -18,7 +18,6 @@ import SocialLinks from './SocialLinks.astro';
 
 		<div class="nav__panel">
 			<ul class="nav__links">
-				<li><HeaderLink href="/">Home</HeaderLink></li>
 				<li><HeaderLink href="/#experience">Experience</HeaderLink></li>
 				<li><HeaderLink href="/#projects">Projects</HeaderLink></li>
 				<li><HeaderLink href="/#hackathons">Hackathons</HeaderLink></li>
@@ -116,12 +115,13 @@ import SocialLinks from './SocialLinks.astro';
 	}
 	.nav__panel {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 1rem;
 		margin-inline-start: auto;
 	}
 
-	/* Mobile menu (checkbox hack — no JS required) */
+	/* Mobile menu (checkbox hack, no JS required) */
 	.nav__checkbox {
 		position: absolute;
 		inline-size: 1px;
@@ -199,6 +199,13 @@ import SocialLinks from './SocialLinks.astro';
 		}
 		.nav__links li:last-child a {
 			border-bottom: none;
+		}
+		/* Social icons stack below links on mobile */
+		.nav__panel .social-links {
+			margin-block-start: 0.75rem;
+			padding-block-start: 0.75rem;
+			border-top: 1px solid var(--line);
+			width: 100%;
 		}
 	}
 </style>

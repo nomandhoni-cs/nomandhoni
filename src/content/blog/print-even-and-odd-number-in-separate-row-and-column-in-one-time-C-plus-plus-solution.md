@@ -1,5 +1,5 @@
 ---
-title: 'Print Even and Odd Numbers in Separate Rows and Columns — C++ Solution'
+title: 'Print Even and Odd Numbers in Separate Rows and Columns: C++ Solution'
 description: 'A simple C++ program that prints even and odd numbers from 1 to n in separate rows or columns in a single pass.'
 pubDate: 'June 8 2022'
 heroImage: '../../assets/blog-thumbnails/even-odd-numbers.jpg'
