@@ -1,54 +1,78 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
- */
+  Minimalist light theme.
+  Type pairing (Figma font-pairing #3): Space Mono (display) + Plus Jakarta Sans (body).
+  High-contrast, near-black ink on pure white, with a single vermilion accent used sparingly.
+  Legacy rgb-tuple variables (--black/--gray/--gray-light/--gray-dark) are kept so the
+  existing Header, Footer, and blog templates keep working after the palette change.
+*/
 
 :root {
-	/*
-	  Palette extracted from "Adobe Color – My Color Theme" (no image preview available;
-	  these are the exact swatch colors read from the file's pixels).
-	*/
-	--color-sand: #d8c6b0;
-	--color-clay: #a59d92;
-	--color-coral: #f27e7e;
-	--color-terracotta: #da7d5b;
-	--color-espresso: #261c1a;
+	/* Surfaces */
+	--bg: #ffffff;
+	--bg-subtle: #f6f5f2;
 
-	--accent: var(--color-terracotta);
-	/* Dark palette color for readable links/text; light accent swatches fail WCAG contrast on white. */
-	--accent-dark: var(--color-espresso);
-	--black: 38, 28, 26;
-	--gray: 165, 157, 146;
-	--gray-light: 216, 198, 176;
-	--gray-dark: 38, 28, 26;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	/* Ink (text) */
+	--ink: #111111;          /* near-black — maximum contrast on white */
+	--muted: #6b6b66;        /* secondary text, still AA on white */
+	--line: #e7e5e0;         /* hairlines & borders */
+
+	/* Single accent — used sparingly for eyebrows, marks, and interaction.
+	   Deepened to ~4.7:1 on white so small accent text still meets WCAG AA. */
+	--accent: #d63a1c;
+	--accent-ink: #ffffff;   /* text/icon on accent fills */
+	--accent-weak: #fbeae5;  /* faint tint for chips/pills */
+
+	/* Type families — Figma font-pairing #3 (Space Mono display + Plus Jakarta Sans body).
+	   Loaded via Google Fonts <link> in BaseHead; see there for weights. */
+	--font-heading: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--font-body: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+	/* Legacy tuples (consumed by Header/Footer/blog components) */
+	--black: 17, 17, 17;
+	--gray: 107, 107, 102;
+	--gray-light: 231, 229, 224;
+	--gray-dark: 17, 17, 17;
+	--gray-gradient: rgba(231, 229, 224, 0.55), #ffffff;
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+		0 1px 2px rgba(17, 17, 17, 0.04),
+		0 12px 30px rgba(17, 17, 17, 0.07);
+	--accent-dark: var(--ink);
 }
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+	/* offset anchor jumps for the sticky header */
+	scroll-padding-top: 5rem;
+}
+
 body {
 	font-family: var(--font-body);
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background: var(--bg);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
-	color: rgb(var(--gray-dark));
-	font-size: 1.125rem;
-	line-height: 1.65;
+	color: var(--ink);
+	font-size: 1.0625rem;
+	line-height: 1.7;
 	font-optical-sizing: auto;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
 }
+
 main {
 	width: 720px;
 	max-width: calc(100% - 2em);
-	margin: auto;
-	padding: 3em 1em;
+	margin: 0 auto;
+	padding: 3em 0;
 }
+
 h1,
 h2,
 h3,
@@ -56,13 +80,14 @@ h4,
 h5,
 h6 {
 	margin: 0 0 0.5rem 0;
-	color: rgb(var(--black));
-	line-height: 1.15;
+	color: var(--ink);
+	line-height: 1.1;
 	font-family: var(--font-heading);
 	font-weight: 700;
 	letter-spacing: -0.01em;
 	text-wrap: balance;
 }
+
 h1 {
 	font-size: 3.052em;
 }
@@ -70,25 +95,28 @@ h2 {
 	font-size: 2.441em;
 }
 h3 {
-	font-size: 1.953em;
-}
-h4 {
 	font-size: 1.563em;
 }
-h5 {
+h4 {
 	font-size: 1.25em;
 }
+
 strong,
 b {
 	font-weight: 700;
 }
+
 a {
-	color: var(--accent-dark);
+	color: var(--ink);
+	text-decoration: none;
 }
 a:hover {
-	color: var(--accent-dark);
+	color: var(--accent);
+	text-decoration: underline;
 	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
 }
+
 p {
 	margin-bottom: 1em;
 	text-wrap: pretty;
@@ -96,6 +124,7 @@ p {
 .prose p {
 	margin-bottom: 2em;
 }
+
 textarea {
 	width: 100%;
 	font-size: 16px;
@@ -103,42 +132,108 @@ textarea {
 input {
 	font-size: 16px;
 }
+
 table {
 	width: 100%;
 }
+
 img {
 	max-width: 100%;
 	height: auto;
 	border-radius: 8px;
 }
+
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	background-color: var(--bg-subtle);
+	border-radius: 4px;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 0.9em;
 }
 pre {
 	padding: 1.5em;
 	border-radius: 8px;
+	background: var(--bg-subtle);
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
 }
+
 blockquote {
-	border-left: 4px solid var(--accent);
+	border-left: 3px solid var(--accent);
 	padding: 0 0 0 20px;
 	margin: 0;
 	font-size: 1.333em;
 }
+
 hr {
 	border: none;
-	border-top: 1px solid rgb(var(--gray-light));
+	border-top: 1px solid var(--line);
 }
+
+/* Buttons — defined globally so React islands can reuse the same look. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-family: var(--font-body);
+	font-weight: 600;
+	font-size: 0.95rem;
+	line-height: 1;
+	padding: 0.8em 1.25em;
+	border-radius: 999px;
+	border: 1px solid var(--ink);
+	background: var(--ink);
+	color: #fff;
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background 0.15s ease,
+		color 0.15s ease,
+		border-color 0.15s ease,
+		transform 0.05s ease;
+}
+.btn:hover {
+	text-decoration: none;
+	color: #fff;
+	background: var(--accent);
+	border-color: var(--accent);
+}
+.btn:active {
+	transform: translateY(1px);
+}
+.btn:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+.btn--ghost {
+	background: transparent;
+	color: var(--ink);
+	border-color: var(--line);
+}
+.btn--ghost:hover {
+	color: var(--ink);
+	background: var(--bg-subtle);
+	border-color: var(--ink);
+}
+.copy-email {
+	font-family: var(--font-heading);
+	letter-spacing: 0.01em;
+}
+.copy-email__icon {
+	flex: none;
+}
+
 @media (max-width: 720px) {
 	body {
-		font-size: 1.0625rem;
+		font-size: 1rem;
 	}
 	main {
-		padding: 1em;
+		padding: 1em 0;
+	}
+	h1 {
+		font-size: 2.5em;
 	}
 }
 
@@ -150,12 +245,8 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
 	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
