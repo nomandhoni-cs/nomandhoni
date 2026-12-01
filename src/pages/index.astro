@@ -1,0 +1,427 @@
+---
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import profileImage from '../assets/noman-dhoni.webp';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={profileImage} />
+	</head>
+	<body>
+		<Header />
+		<main class="home">
+			<!-- Hero / intro -->
+			<section class="intro" aria-labelledby="intro-heading">
+				<div class="intro__text">
+					<p class="eyebrow">Full-Stack Software Engineer</p>
+					<h1 id="intro-heading">Abdullah Al Noman</h1>
+					<p class="lead">
+						I build web products end to end — frontend architecture, backend services, and the
+						real-world workflows around them. Currently full-stack at <strong>hexbyte</strong>,
+						founding frontend at <strong>Jowgik</strong>, technical co-founder at
+						<strong>Perfect Prompt</strong>, and founder of <strong>Blink Eye</strong>.
+					</p>
+					<p class="intro__links">
+						<a class="button" href="/blog">Read the blog</a>
+						<a class="button button--ghost" href="mailto:alnoman.dhoni@gmail.com">Contact</a>
+					</p>
+					<ul class="contact" aria-label="Contact and profiles">
+						<li><a href="https://github.com/nomandhoni-cs">GitHub</a></li>
+						<li><a href="https://creator.blinkeye.app">Blink Eye</a></li>
+						<li><a href="https://bn.react.dev">Bengali React docs</a></li>
+					</ul>
+				</div>
+				<figure class="portrait portrait--hero">
+					<Image
+						src={profileImage}
+						alt="Portrait of Abdullah Al Noman"
+						width={510}
+						height={510}
+						loading="eager"
+						fetchpriority="high"
+					/>
+					<figcaption>Photo of me</figcaption>
+				</figure>
+			</section>
+
+			<div class="home-grid">
+				<!-- EXPERIENCE (left column) -->
+				<section class="experience" id="experience" aria-labelledby="experience-heading">
+					<h2 id="experience-heading">Experience</h2>
+					<ol class="timeline">
+						<li>
+							<article class="role">
+								<header>
+									<h3>Full-Stack Software Engineer</h3>
+									<p class="role__org">hexbyte</p>
+									<p class="role__dates"><time>Aug. 2025 – Present</time></p>
+								</header>
+								<ul>
+									<li>
+										Led a team of 4 on frontend architecture for PeerMed GmbH, partnering with healthcare
+										stakeholders to launch features that improved user adoption by <strong>25%</strong>.
+									</li>
+									<li>
+										Architected a fault-tolerant Node.js/Express PDF-rendering microservice with a scalable
+										job queue, processing <strong>5,000+ requests daily</strong>.
+									</li>
+									<li>
+										Open-sourced <strong>better-auth-hono</strong>, a Dockerized JWT authentication service
+										adopted by <strong>5+ internal teams</strong>, reducing integration time by <strong>40%</strong>.
+									</li>
+								</ul>
+							</article>
+						</li>
+						<li>
+							<article class="role">
+								<header>
+									<h3>Founding Frontend Developer (Part-time)</h3>
+									<p class="role__org">Jowgik</p>
+									<p class="role__dates"><time>Feb. 2026 – Present</time></p>
+								</header>
+								<ul>
+									<li>
+										Reported to the CEO, leading frontend architecture for Loopency and coordinating with
+										operations to align features with enterprise client needs.
+									</li>
+									<li>Configured Webpack and built scalable UIs, improving rendering speeds by <strong>40%</strong>.</li>
+								</ul>
+							</article>
+						</li>
+						<li>
+							<article class="role">
+								<header>
+									<h3>Technical Co-Founder</h3>
+									<p class="role__org">Perfect Prompt</p>
+									<p class="role__dates"><time>Mar. 2026 – Present</time></p>
+								</header>
+								<ul>
+									<li>
+										Directed end-to-end technical architecture and client/investor collaboration, accelerating
+										time-to-market by <strong>30%</strong>.
+									</li>
+									<li>
+										Built Go backend services on Google Cloud Run; owned roadmapping, deployment pipelines, and CI testing.
+									</li>
+								</ul>
+							</article>
+						</li>
+						<li>
+							<article class="role">
+								<header>
+									<h3>Founder &amp; Core Developer</h3>
+									<p class="role__org">Blink Eye</p>
+									<p class="role__dates"><time>Jan. 2024 – Present</time></p>
+								</header>
+								<ul>
+									<li>
+										Cross-platform eye-care app for macOS, Windows, Linux using TypeScript, Tauri, React, and Rust.
+									</li>
+									<li>
+										Rust/SQLite analytics engine processing <strong>50k+ daily events at &lt;100ms</strong>.
+									</li>
+									<li>AES-256 secure licensing + SQLite WAL for zero data loss in CI/CD. <a href="https://creator.blinkeye.app">Source code</a>.</li>
+								</ul>
+							</article>
+						</li>
+					</ol>
+				</section>
+
+				<!-- Side column -->
+				<aside class="side" aria-label="Profile, recognition, projects, education, skills">
+					<figure class="portrait">
+						<Image src={profileImage} alt="Portrait of Abdullah Al Noman" width={320} height={320} loading="lazy" />
+					</figure>
+
+					<section class="block" id="hackathons" aria-labelledby="hackathons-heading">
+						<h2 id="hackathons-heading">Hackathons</h2>
+						<ul class="plain-list">
+							<li>
+								<strong>Category Winner</strong> — Google Maps Platform Awards for <strong>Atlas Local</strong>.
+							</li>
+							<li><strong>Finalist</strong> — Hackfest 2023, recognized by Showwcase.</li>
+						</ul>
+					</section>
+
+					<section class="block" id="open-source" aria-labelledby="opensource-heading">
+						<h2 id="opensource-heading">Open source</h2>
+						<ul class="plain-list">
+							<li>
+								<strong>Core maintainer</strong> of official Bengali React docs (<a href="https://bn.react.dev">bn.react.dev</a>).
+							</li>
+							<li><strong>Level 4 Hacktoberfest Contributor</strong> (2022–2024).</li>
+							<li>Open-sourced <strong>better-auth-hono</strong> (Dockerized JWT auth, adopted by 5+ teams).</li>
+						</ul>
+					</section>
+
+					<section class="block" id="projects" aria-labelledby="projects-heading">
+						<h2 id="projects-heading">Projects</h2>
+						<ul class="plain-list">
+							<li>
+								<strong>RateSheet</strong> (2025) — real-time multi-tenant SaaS for garment production tracking &amp;
+								payroll; dynamic piece-rate + RBAC. <span class="muted">Next.js, TypeScript, Convex, Clerk, Tailwind</span>
+							</li>
+							<li>
+								<strong>MyLocalAI</strong> (2024) — on-device AI browser extension using Gemini Nano; local, private
+								storage. <span class="muted">TypeScript, React, Tailwind, Chrome AI API</span>
+							</li>
+							<li>
+								<strong>Blink Eye</strong> (2024) — cross-platform eye-care app. <span class="muted">TypeScript, Tauri, React, Rust</span>
+							</li>
+						</ul>
+					</section>
+
+					<section class="block" id="education" aria-labelledby="education-heading">
+						<h2 id="education-heading">Education</h2>
+						<p>
+							<strong>National University of Bangladesh</strong><br />
+							BBA in Accounting · Expected 2026
+						</p>
+					</section>
+
+					<section class="block" id="skills" aria-labelledby="skills-heading">
+						<h2 id="skills-heading">Skills</h2>
+						<dl class="skills">
+							<dt>Languages</dt>
+							<dd>JavaScript, TypeScript, Go, SQL, HTML, CSS, Shopify Liquid, Rust</dd>
+							<dt>Frontend</dt>
+							<dd>React.js, Next.js, Tauri, Webpack, Tailwind CSS, ShadCN, Vite</dd>
+							<dt>Backend</dt>
+							<dd>Node.js, Express.js, Go, Hono, Better Auth, Convex</dd>
+							<dt>Databases</dt>
+							<dd>PostgreSQL, MongoDB, SQLite</dd>
+							<dt>Security</dt>
+							<dd>JWT, AES-256, RBAC, Secure Licensing</dd>
+							<dt>Cloud &amp; DevOps</dt>
+							<dd>GCP (Cloud Run, Artifact Registry), AWS (CloudFront, S3, Bedrock, Lambda, EC2), Docker, CI/CD, Git, GitHub Actions</dd>
+						</dl>
+					</section>
+				</aside>
+			</div>
+		</main>
+		<Footer />
+
+		<style>
+			.home {
+				display: grid;
+				gap: clamp(2rem, 1.5rem + 2vw, 4rem);
+			}
+
+			/* ---- Intro ---- */
+			.intro {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(180px, 300px);
+				gap: clamp(1.5rem, 1rem + 3vw, 3rem);
+				align-items: center;
+			}
+			.intro__text {
+				min-inline-size: 0;
+			}
+			.eyebrow {
+				margin: 0 0 0.5rem;
+				color: var(--accent);
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				font-size: 0.8rem;
+			}
+			.intro h1 {
+				margin: 0 0 0.5rem;
+			}
+			.lead {
+				font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+				max-inline-size: 60ch;
+			}
+			.intro__links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.75rem;
+				margin-block: 1.25rem 0.75rem;
+			}
+			.button {
+				display: inline-block;
+				padding: 0.6em 1.1em;
+				border-radius: 8px;
+				background: var(--accent);
+				color: #fff;
+				text-decoration: none;
+				font-weight: 700;
+				border: 1px solid var(--accent);
+			}
+			.button:hover {
+				color: #fff;
+				background: var(--accent-dark);
+				border-color: var(--accent-dark);
+			}
+			.button--ghost {
+				background: transparent;
+				color: var(--accent-dark);
+				border-color: var(--gray-light);
+			}
+			.button--ghost:hover {
+				background: rgb(var(--gray-light));
+				color: var(--accent-dark);
+			}
+			.contact {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 1rem;
+				padding: 0;
+				margin: 0;
+				font-size: 0.95rem;
+			}
+
+			/* ---- Portrait ---- */
+			.portrait {
+				margin: 0;
+				inline-size: 100%;
+				max-inline-size: 300px;
+			}
+			.portrait img {
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+				display: block;
+			}
+			.portrait figcaption {
+				font-size: 0.8rem;
+				color: rgb(var(--gray));
+				margin-block-start: 0.5rem;
+				text-align: center;
+			}
+			.portrait--hero {
+				justify-self: end;
+			}
+
+			/* ---- Two-column layout: experience left, side right ---- */
+			.home-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+				grid-template-areas: 'experience side';
+				gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+				align-items: start;
+			}
+			.experience {
+				grid-area: experience;
+				min-inline-size: 0;
+			}
+			.side {
+				grid-area: side;
+				display: grid;
+				gap: 1.5rem;
+				min-inline-size: 0;
+			}
+
+			/* ---- Section blocks ---- */
+			h2 {
+				font-size: 1.5rem;
+				border-block-end: 2px solid var(--accent);
+				padding-block-end: 0.35rem;
+				margin-block: 0 1rem;
+			}
+			.block h2 {
+				font-size: 1.2rem;
+			}
+			.block {
+				border-inline-start: 3px solid rgb(var(--gray-light));
+				padding-inline-start: 1rem;
+			}
+
+			/* ---- Experience timeline ---- */
+			.timeline {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 1.75rem;
+			}
+			.role {
+				border-inline-start: 3px solid var(--accent);
+				padding-inline-start: 1rem;
+			}
+			.role header {
+				margin-block-end: 0.5rem;
+			}
+			.role h3 {
+				margin: 0;
+				font-size: 1.1rem;
+			}
+			.role__org {
+				margin: 0.15rem 0 0;
+				font-weight: 700;
+				color: var(--accent);
+			}
+			.role__dates {
+				margin: 0.15rem 0 0;
+				color: rgb(var(--gray));
+				font-size: 0.85rem;
+			}
+			.role ul {
+				margin: 0.5rem 0 0;
+				padding-inline-start: 1.1rem;
+			}
+			.role li {
+				margin-block-end: 0.4rem;
+			}
+
+			/* ---- Lists ---- */
+			.plain-list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 0.6rem;
+			}
+			.plain-list li {
+				padding-inline-start: 0;
+			}
+			.muted {
+				display: block;
+				color: rgb(var(--gray));
+				font-size: 0.85rem;
+			}
+
+			/* ---- Skills ---- */
+			.skills {
+				margin: 0;
+				display: grid;
+				gap: 0.5rem;
+			}
+			.skills dt {
+				font-weight: 700;
+				color: var(--accent-dark);
+			}
+			.skills dd {
+				margin: 0 0 0.5rem;
+			}
+
+			/* ---- Responsive ---- */
+			@media (max-width: 860px) {
+				.intro {
+					grid-template-columns: 1fr;
+				}
+				.portrait--hero {
+					justify-self: start;
+				}
+				.home-grid {
+					grid-template-columns: 1fr;
+					grid-template-areas:
+						'experience'
+						'side';
+				}
+				.portrait {
+					max-inline-size: 240px;
+				}
+			}
+		</style>
+	</body>
+</html>
