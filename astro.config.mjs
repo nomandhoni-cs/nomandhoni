@@ -18,10 +18,10 @@ export default defineConfig({
 		partytown(),
 	],
 	fonts: [
-		// Headings — Pairing 8 from Figma's font-pairings list. Condensed sans for professional hierarchy.
+		// Headings — Pairing 17 from Figma's font-pairings list. Clean, professional sans.
 		{
 			provider: fontProviders.google(),
-			name: 'Oswald',
+			name: 'Roboto',
 			cssVariable: '--font-heading',
 			weights: [400, 700],
 			styles: ['normal'],
@@ -29,10 +29,10 @@ export default defineConfig({
 			formats: ['woff2'],
 			fallbacks: ['sans-serif'],
 		},
-		// Body — readable serif for portfolio + long-form blog posts.
+		// Body — Pairing 17. Warm, readable serif for portfolio + long-form blog posts.
 		{
 			provider: fontProviders.google(),
-			name: 'Source Serif 4',
+			name: 'Lora',
 			cssVariable: '--font-body',
 			weights: [400, 700],
 			styles: ['normal', 'italic'],
