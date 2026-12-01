@@ -5,50 +5,25 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import FormattedDate from '../components/FormattedDate.astro';
-import CopyEmail from '../components/react/CopyEmail.tsx';
-import WorkFilter from '../components/react/WorkFilter.tsx';
+import CopyEmail from '../components/CopyEmail.astro';
+import WorkFilter from '../components/WorkFilter.astro';
 import profileImage from '../assets/noman-dhoni.webp';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import {
+	education,
+	experience,
+	hackathons,
+	profile,
+	projects,
+	recognition,
+	skills,
+} from '../data/portfolio';
 
 const posts = (await getCollection('blog'))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
 
-// Portfolio data — surfaced through the interactive React filter below.
-const projects = [
-	{
-		title: 'RateSheet',
-		year: '2025',
-		role: 'Founder & Lead Engineer',
-		description:
-			'Real-time multi-tenant SaaS for garment production tracking & payroll — dynamic piece-rate and role-based access control.',
-		tags: ['Web', 'Product'],
-		href: 'https://creator.blinkeye.app',
-	},
-	{
-		title: 'MyLocalAI',
-		year: '2024',
-		role: 'Creator',
-		description:
-			'On-device AI browser extension built on Gemini Nano — private, local-first storage, no server round-trips.',
-		tags: ['AI', 'Web'],
-	},
-	{
-		title: 'Blink Eye',
-		year: '2024',
-		role: 'Founder & Core Developer',
-		description:
-			'Cross-platform eye-care app that helps people protect their vision during long screen sessions.',
-		tags: ['Product'],
-	},
-	{
-		title: 'better-auth-hono',
-		year: '2024',
-		role: 'Maintainer',
-		description: 'Dockerized JWT authentication, adopted by 5+ teams as their auth foundation.',
-		tags: ['Open Source'],
-	},
-];
+const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)))];
 ---
 
 <!doctype html>
@@ -58,7 +33,7 @@ const projects = [
 	</head>
 	<body>
 		<Header />
-		<main class="home">
+		<main class="home" id="main">
 			<!-- ============ HERO ============ -->
 			<section class="hero" aria-labelledby="hero-name">
 				<div class="hero__intro">
@@ -71,20 +46,18 @@ const projects = [
 						co-founder at <strong>Perfect Prompt</strong>, and founder of <strong>Blink Eye</strong>.
 					</p>
 					<div class="hero__actions">
-						<a class="btn btn--solid" href="#work">View work</a>
+						<a class="btn btn--solid" href="#experience">View experience</a>
 						<a class="btn" href="#writing">Read writing</a>
-						<CopyEmail client:only="react" email="alnoman.dhoni@gmail.com" />
-						<noscript>
-							<a class="btn btn--ghost" href="mailto:alnoman.dhoni@gmail.com"
-								>alnoman.dhoni@gmail.com</a
-							>
-						</noscript>
+						<CopyEmail email={profile.email} />
 					</div>
 					<ul class="hero__links" aria-label="Profiles">
-						<li><a href="https://github.com/nomandhoni-cs">GitHub</a></li>
-						<li><a href="https://creator.blinkeye.app">Blink Eye</a></li>
+						<li><a href={profile.github}>GitHub</a></li>
+						<li><a href="https://blinkeye.app/en">Blink Eye</a></li>
 						<li><a href="https://bn.react.dev">Bengali React docs</a></li>
 					</ul>
+					<p class="hero__tagline">
+						Based in {profile.location} — the whole earth is my playground.
+					</p>
 				</div>
 				<figure class="hero__portrait">
 					<Image
@@ -98,22 +71,67 @@ const projects = [
 				</figure>
 			</section>
 
-			<!-- ============ SELECTED WORK ============ -->
-			<section class="section" id="work" aria-labelledby="work-heading">
+			<!-- ============ 01 EXPERIENCE ============ -->
+			<section class="section" id="experience" aria-labelledby="experience-heading">
 				<header class="section__head">
-					<p class="eyebrow">01 — Selected work</p>
-					<h2 id="work-heading">Things I&rsquo;ve built</h2>
+					<p class="eyebrow">01 — Experience</p>
+					<h2 id="experience-heading">Where I&rsquo;ve worked</h2>
+				</header>
+				<ol class="timeline">
+					{
+						experience.map((job) => (
+							<li class="role">
+								<div class="role__head">
+									<h3 class="role__title">{job.role}</h3>
+									<p class="role__dates"><time>{job.dates}</time></p>
+								</div>
+								<p class="role__org">
+									<a
+										href={job.url}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="role__org-link"
+									>
+										{job.org}
+									</a>
+									{job.repo && (
+										<>
+											{' · '}
+											<a
+												href={job.repo}
+												target="_blank"
+												rel="noopener noreferrer"
+												class="role__repo"
+											>
+												{job.repoLabel ?? 'Source code'} &uarr;
+											</a>
+										</>
+									)}
+								</p>
+							</li>
+						))
+					}
+				</ol>
+			</section>
+
+			<!-- ============ 02 PROJECTS ============ -->
+			<section class="section" id="projects" aria-labelledby="projects-heading">
+				<header class="section__head">
+					<p class="eyebrow">02 — Projects</p>
+					<h2 id="projects-heading">Things I&rsquo;ve built</h2>
 				</header>
 				<div class="wf">
-					<WorkFilter client:only="react" projects={projects} />
+					<WorkFilter tags={filterTags} />
 					<ul class="wf__list">
 						{
 							projects.map((p) => (
 								<li class="wf__item" data-wf-item data-tags={p.tags.join(',')}>
 									<a
 										class="wf__link"
-										href={p.href ?? '#work'}
-										{...(p.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+										href={p.href ?? p.repo ?? '#projects'}
+										{...(p.href ?? p.repo
+											? { target: '_blank', rel: 'noopener noreferrer' }
+											: {})}
 									>
 										<div class="wf__row">
 											<h3 class="wf__title">{p.title}</h3>
@@ -121,8 +139,8 @@ const projects = [
 										</div>
 										<p class="wf__role">{p.role}</p>
 										<p class="wf__desc">{p.description}</p>
-										<ul class="wf__tags" aria-label="Disciplines">
-											{p.tags.map((t) => (
+										<ul class="wf__tags" aria-label="Stack">
+											{p.stack.map((t) => (
 												<li class="wf__tag">{t}</li>
 											))}
 										</ul>
@@ -134,40 +152,51 @@ const projects = [
 				</div>
 			</section>
 
-			<!-- ============ EXPERIENCE ============ -->
-			<section class="section" id="experience" aria-labelledby="experience-heading">
+			<!-- ============ 03 HACKATHONS ============ -->
+			<section class="section" id="hackathons" aria-labelledby="hackathons-heading">
 				<header class="section__head">
-					<p class="eyebrow">02 — Experience</p>
-					<h2 id="experience-heading">Where I&rsquo;ve worked</h2>
+					<p class="eyebrow">03 — Hackathons &amp; awards</p>
+					<h2 id="hackathons-heading">Hackathons &amp; open source</h2>
 				</header>
-				<ol class="timeline">
-					<li class="role">
-						<h3>Full-Stack Software Engineer</h3>
-						<p class="role__org">hexbyte</p>
-						<p class="role__dates"><time>Aug. 2025 – Present</time></p>
-					</li>
-					<li class="role">
-						<h3>Founding Frontend Developer <span class="role__meta">(Part-time)</span></h3>
-						<p class="role__org">Jowgik</p>
-						<p class="role__dates"><time>Feb. 2026 – Present</time></p>
-					</li>
-					<li class="role">
-						<h3>Technical Co-Founder</h3>
-						<p class="role__org">Perfect Prompt</p>
-						<p class="role__dates"><time>Mar. 2026 – Present</time></p>
-					</li>
-					<li class="role">
-						<h3>Founder &amp; Core Developer</h3>
-						<p class="role__org">Blink Eye</p>
-						<p class="role__dates"><time>Jan. 2024 – Present</time></p>
-					</li>
-				</ol>
+				<div class="grid-2">
+					<div class="block">
+						<h3 class="block__title">Hackathons</h3>
+						<ul class="plain-list">
+							{
+								hackathons.map((h) => (
+									<li>
+										<strong>{h.result}</strong> — {h.event},{' '}
+										<a href={h.url} target="_blank" rel="noopener noreferrer">
+											<strong>{h.title}</strong>
+										</a>
+										<p class="block__note">{h.description}</p>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+					<div class="block">
+						<h3 class="block__title">Open source</h3>
+						<ul class="plain-list">
+							{
+								recognition.map((r) => (
+									<li>
+										<strong>{r.title}</strong> — {r.description}{' '}
+										<a href={r.url} target="_blank" rel="noopener noreferrer">
+											{new URL(r.url).hostname}
+										</a>
+									</li>
+								))
+							}
+						</ul>
+					</div>
+				</div>
 			</section>
 
-			<!-- ============ WRITING ============ -->
+			<!-- ============ 04 WRITING ============ -->
 			<section class="section" id="writing" aria-labelledby="writing-heading">
 				<header class="section__head">
-					<p class="eyebrow">03 — Writing</p>
+					<p class="eyebrow">04 — Writing</p>
 					<h2 id="writing-heading">Occasional notes</h2>
 				</header>
 				<ul class="writing">
@@ -188,77 +217,52 @@ const projects = [
 				<a class="section__more" href="/blog">All posts &rarr;</a>
 			</section>
 
-			<!-- ============ RECOGNITION & OPEN SOURCE ============ -->
-			<section class="section" id="recognition" aria-labelledby="recognition-heading">
-				<header class="section__head">
-					<p class="eyebrow">04 — Beyond the day job</p>
-					<h2 id="recognition-heading">Recognition &amp; open source</h2>
-				</header>
-				<div class="grid-2">
-					<div class="block">
-						<h3 class="block__title">Hackathons</h3>
-						<ul class="plain-list">
-							<li>
-								<strong>Category Winner</strong> — Google Maps Platform Awards for
-								<strong>Atlas Local</strong>.
-							</li>
-							<li><strong>Finalist</strong> — Hackfest 2023, recognized by Showwcase.</li>
-						</ul>
-					</div>
-					<div class="block">
-						<h3 class="block__title">Open source</h3>
-						<ul class="plain-list">
-							<li>
-								<strong>Core maintainer</strong> of the official Bengali React docs (<a
-									href="https://bn.react.dev">bn.react.dev</a
-								>).
-							</li>
-							<li><strong>Level 4 Hacktoberfest Contributor</strong> (2022–2024).</li>
-							<li>Open-sourced <strong>better-auth-hono</strong> (adopted by 5+ teams).</li>
-						</ul>
-					</div>
-				</div>
-				<p class="education">
-					<strong>Education —</strong> National University of Bangladesh · BBA in Accounting
-					(expected 2026).
-				</p>
-			</section>
-
-			<!-- ============ SKILLS ============ -->
+			<!-- ============ 05 SKILLS ============ -->
 			<section class="section" id="skills" aria-labelledby="skills-heading">
 				<header class="section__head">
 					<p class="eyebrow">05 — Toolbox</p>
 					<h2 id="skills-heading">Skills</h2>
 				</header>
 				<dl class="skills">
-					<div class="skills__row">
-						<dt>Languages</dt>
-						<dd>JavaScript, TypeScript, Go, SQL, HTML, CSS, Shopify Liquid, Rust</dd>
-					</div>
-					<div class="skills__row">
-						<dt>Frontend</dt>
-						<dd>React, Next.js, Tauri, Webpack, Tailwind CSS, ShadCN, Vite</dd>
-					</div>
-					<div class="skills__row">
-						<dt>Backend</dt>
-						<dd>Node.js, Express, Go, Hono, Better Auth, Convex</dd>
-					</div>
-					<div class="skills__row">
-						<dt>Databases</dt>
-						<dd>PostgreSQL, MongoDB, SQLite</dd>
-					</div>
-					<div class="skills__row">
-						<dt>Security</dt>
-						<dd>JWT, AES-256, RBAC, Secure Licensing</dd>
-					</div>
-					<div class="skills__row">
-						<dt>Cloud &amp; DevOps</dt>
-						<dd>
-							GCP (Cloud Run, Artifact Registry), AWS (CloudFront, S3, Bedrock, Lambda, EC2),
-							Docker, CI/CD, Git, GitHub Actions
-						</dd>
-					</div>
+					{
+						skills.map((group) => (
+							<div class="skills__row">
+								<dt>{group.label}</dt>
+								<dd>{group.items}</dd>
+							</div>
+						))
+					}
 				</dl>
+			</section>
+
+			<!-- ============ 06 EDUCATION ============ -->
+			<section class="section" id="education" aria-labelledby="education-heading">
+				<header class="section__head">
+					<p class="eyebrow">06 — Education</p>
+					<h2 id="education-heading">Education</h2>
+				</header>
+				<div class="edu">
+					<div class="edu__main">
+						<h3 class="edu__degree">{education.degree}</h3>
+						<p class="edu__school">{education.school}</p>
+						<p class="edu__meta">
+							<time>{education.dates}</time>
+							{education.note ? ` · ${education.note}` : ''}
+						</p>
+					</div>
+					{
+						education.url && (
+							<a
+								class="btn btn--ghost"
+								href={education.url}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								Visit website &uarr;
+							</a>
+						)
+					}
+				</div>
 			</section>
 		</main>
 		<Footer />
@@ -331,6 +335,13 @@ const projects = [
 			.hero__links a:hover {
 				color: var(--accent);
 			}
+			.hero__tagline {
+				margin: 1.25rem 0 0;
+				color: var(--muted);
+				font-family: var(--font-heading);
+				font-size: 0.85rem;
+				letter-spacing: 0.02em;
+			}
 			.hero__portrait {
 				margin: 0;
 				justify-self: end;
@@ -364,8 +375,68 @@ const projects = [
 				letter-spacing: -0.02em;
 				margin: 0;
 			}
+			.section__more {
+				display: inline-block;
+				margin-block-start: 1.5rem;
+				font-family: var(--font-heading);
+				font-weight: 700;
+				font-size: 0.85rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+			}
 
-			/* ---------- Selected work list (static, React only filters) ---------- */
+			/* ---------- Experience timeline ---------- */
+			.timeline {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 0;
+			}
+			.role {
+				padding: 1.6rem 0;
+				border-top: 1px solid var(--line);
+			}
+			.role:last-child {
+				border-bottom: 1px solid var(--line);
+			}
+			.role__head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1rem;
+				flex-wrap: wrap;
+			}
+			.role__title {
+				margin: 0;
+				font-size: 1.25rem;
+			}
+			.role__dates {
+				margin: 0;
+				color: var(--muted);
+				font-family: var(--font-heading);
+				font-size: 0.85rem;
+				white-space: nowrap;
+			}
+			.role__org {
+				margin: 0.35rem 0 0.8rem;
+				font-family: var(--font-heading);
+				font-weight: 700;
+				font-size: 0.82rem;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+			}
+			.role__org-link {
+				color: var(--accent);
+			}
+			.role__repo {
+				color: var(--muted);
+			}
+			.role__repo:hover {
+				color: var(--accent);
+			}
+
+			/* ---------- Projects ---------- */
 			.wf__list {
 				list-style: none;
 				padding: 0;
@@ -375,6 +446,7 @@ const projects = [
 			}
 			.wf__item {
 				border-top: 1px solid var(--line);
+				transition: background 0.15s ease;
 			}
 			.wf__item:last-child {
 				border-bottom: 1px solid var(--line);
@@ -444,56 +516,32 @@ const projects = [
 				border-radius: 999px;
 			}
 
-			/* ---------- Experience timeline ---------- */
-			.timeline {
+			/* ---------- Hackathons / open source ---------- */
+			.grid-2 {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 2rem;
+			}
+			.block__title {
+				margin: 0 0 0.9rem;
+				padding-block-end: 0.4rem;
+				border-block-end: 2px solid var(--accent);
+			}
+			.plain-list {
 				list-style: none;
 				padding: 0;
 				margin: 0;
 				display: grid;
-				gap: 0;
+				gap: 0.9rem;
+				color: var(--ink);
 			}
-			.role {
-				display: grid;
-				grid-template-columns: 1fr auto;
-				grid-template-areas:
-					'title dates'
-					'org dates'
-					'meta dates';
-				gap: 0.15rem 1.5rem;
-				align-items: baseline;
-				padding: 1.4rem 0;
-				border-top: 1px solid var(--line);
-			}
-			.role:last-child {
-				border-bottom: 1px solid var(--line);
-			}
-			.role h3 {
-				grid-area: title;
-				margin: 0;
-				font-size: 1.2rem;
-			}
-			.role__meta {
-				color: var(--muted);
-				font-weight: 400;
-			}
-			.role__org {
-				grid-area: org;
-				margin: 0;
-				font-weight: 700;
+			.plain-list a {
 				color: var(--accent);
-				font-family: var(--font-heading);
-				font-size: 0.85rem;
-				letter-spacing: 0.04em;
-				text-transform: uppercase;
 			}
-			.role__dates {
-				grid-area: dates;
-				margin: 0;
+			.block__note {
+				margin: 0.35rem 0 0;
 				color: var(--muted);
-				font-family: var(--font-heading);
-				font-size: 0.85rem;
-				text-align: right;
-				white-space: nowrap;
+				font-size: 0.92rem;
 			}
 
 			/* ---------- Writing ---------- */
@@ -527,9 +575,8 @@ const projects = [
 			}
 			.writing__title {
 				grid-area: title;
-				font-family: var(--font-heading);
 				font-weight: 700;
-				font-size: 1.2rem;
+				font-size: 1.15rem;
 				color: var(--ink);
 				transition: color 0.15s ease;
 			}
@@ -538,55 +585,14 @@ const projects = [
 			}
 			.writing__date {
 				grid-area: date;
+				color: var(--muted);
 				font-family: var(--font-heading);
 				font-size: 0.82rem;
-				color: var(--muted);
 				white-space: nowrap;
 			}
 			.writing__desc {
 				grid-area: desc;
 				color: var(--muted);
-				font-size: 0.95rem;
-				margin: 0;
-			}
-			.section__more {
-				display: inline-block;
-				margin-top: 1.5rem;
-				font-family: var(--font-heading);
-				font-size: 0.82rem;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				color: var(--ink);
-			}
-			.section__more:hover {
-				color: var(--accent);
-			}
-
-			/* ---------- Recognition grid ---------- */
-			.grid-2 {
-				display: grid;
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-				gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-			}
-			.block__title {
-				font-size: 1.1rem;
-				margin: 0 0 0.9rem;
-				padding-block-end: 0.4rem;
-				border-block-end: 2px solid var(--accent);
-			}
-			.plain-list {
-				list-style: none;
-				padding: 0;
-				margin: 0;
-				display: grid;
-				gap: 0.7rem;
-				color: var(--ink);
-			}
-			.education {
-				margin: 2rem 0 0;
-				padding: 1.25rem 1.25rem;
-				background: var(--bg-subtle);
-				border-radius: 12px;
 				font-size: 0.95rem;
 			}
 
@@ -620,6 +626,33 @@ const projects = [
 				color: var(--ink);
 			}
 
+			/* ---------- Education ---------- */
+			.edu {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 1.5rem;
+				flex-wrap: wrap;
+				padding: 1.5rem;
+				background: var(--bg-subtle);
+				border: 1px solid var(--line);
+				border-radius: 12px;
+			}
+			.edu__degree {
+				margin: 0 0 0.25rem;
+				font-size: 1.25rem;
+			}
+			.edu__school {
+				margin: 0 0 0.35rem;
+				font-weight: 600;
+			}
+			.edu__meta {
+				margin: 0;
+				color: var(--muted);
+				font-family: var(--font-heading);
+				font-size: 0.85rem;
+			}
+
 			/* ---------- Responsive ---------- */
 			@media (max-width: 760px) {
 				.hero {
@@ -632,17 +665,13 @@ const projects = [
 				.grid-2 {
 					grid-template-columns: 1fr;
 				}
-				.role,
 				.writing__link {
 					grid-template-columns: 1fr;
 					grid-template-areas:
 						'title'
-						'org'
-						'meta'
-						'dates'
+						'date'
 						'desc';
 				}
-				.role__dates,
 				.writing__date {
 					text-align: left;
 					margin-top: 0.3rem;

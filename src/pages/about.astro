@@ -1,63 +1,424 @@
 ---
-import AboutHeroImage from '../assets/noman-dhoni.webp';
-import Layout from '../layouts/BlogPost.astro';
+import { Image } from 'astro:assets';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import profileImage from '../assets/noman-dhoni.webp';
+import { SITE_TITLE } from '../consts';
+import { education, experience, profile } from '../data/portfolio';
+
+const title = `About — ${SITE_TITLE}`;
+const description =
+	'Abdullah Al Noman is a full-stack software engineer from Chattogram, Bangladesh — founder of Blink Eye, technical co-founder at Perfect Prompt, and core maintainer of the Bengali React docs.';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} image={profileImage} />
+	</head>
+	<body>
+		<Header />
+		<main class="about" id="main">
+			<!-- ============ INTRO ============ -->
+			<section class="about-hero" aria-labelledby="about-name">
+				<div class="about-hero__intro">
+					<p class="eyebrow">About</p>
+					<h1 id="about-name" class="about-hero__name">Abdullah Al Noman</h1>
+					<p class="about-hero__lead">
+						Full-stack software engineer and founder from Bangladesh. I build
+						web products end to end — frontend architecture, backend services, and the
+						real-world workflows around them — and I like leaving things better than I
+						found them, whether that&rsquo;s a codebase, a docs translation, or a
+						hackathon project.
+					</p>
+					<dl class="facts">
+						<div class="facts__row">
+							<dt>Based in</dt>
+							<dd>{profile.location}</dd>
+						</div>
+						<div class="facts__row">
+							<dt>Availability</dt>
+							<dd>{profile.availability}</dd>
+						</div>
+						<div class="facts__row">
+							<dt>Currently</dt>
+							<dd>
+								{experience[0].role} at <a href={experience[0].url}>{experience[0].org}</a>
+							</dd>
+						</div>
+						<div class="facts__row">
+							<dt>Education</dt>
+							<dd>
+								{education.degree}, {education.school} ({education.dates})
+							</dd>
+						</div>
+						<div class="facts__row">
+							<dt>Email</dt>
+							<dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd>
+						</div>
+					</dl>
+					<div class="about-hero__actions">
+					<CopyEmail email={profile.email} />
+					<a class="btn btn--ghost" href="/#experience">View experience</a>
+					</div>
+					<SocialLinks />
+				</div>
+				<figure class="about-hero__portrait">
+					<Image
+						src={profileImage}
+						alt="Portrait of Abdullah Al Noman"
+						width={440}
+						height={440}
+						loading="eager"
+						fetchpriority="high"
+					/>
+				</figure>
+			</section>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+			<!-- ============ WHAT I DO ============ -->
+			<section class="section" aria-labelledby="what-heading">
+				<header class="section__head">
+					<p class="eyebrow">What I do</p>
+					<h2 id="what-heading">Three ways I work</h2>
+				</header>
+				<div class="cards">
+					<article class="card">
+						<h3>Full-stack engineering</h3>
+						<p>
+							From React and TypeScript frontends to Node.js, Go, and Hono services on
+							Cloud Run — I design the whole path a request takes, then own the
+							architecture, deployment, and CI that keep it running.
+						</p>
+						<a class="card__link" href="/#experience">See where I&rsquo;ve worked &rarr;</a>
+					</article>
+					<article class="card">
+						<h3>Products &amp; founding</h3>
+						<p>
+							I like starting things. Blink Eye began as a tool to protect my own eyes
+							and grew into a cross-platform app with a Rust analytics engine; RateSheet
+							digitizes garment-production payroll for real factories.
+						</p>
+						<a class="card__link" href="/#projects">See what I&rsquo;ve built &rarr;</a>
+					</article>
+					<article class="card">
+						<h3>Open source &amp; community</h3>
+						<p>
+							I maintain the official Bengali React documentation, contribute to open
+							source year-round, and open-sourced better-auth-hono so other teams can
+							skip the auth boilerplate I had to write.
+						</p>
+						<a class="card__link" href="https://bn.react.dev" target="_blank" rel="noopener noreferrer">
+							Bengali React docs &uarr;
+						</a>
+					</article>
+				</div>
+			</section>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+			<!-- ============ STORY ============ -->
+			<section class="section" aria-labelledby="story-heading">
+				<header class="section__head">
+					<p class="eyebrow">The path here</p>
+					<h2 id="story-heading">How I got into building for the web</h2>
+				</header>
+				<div class="prose">
+					<p>
+						I started out solving C++ problems on Sololearn and writing about the ones
+						that tripped me up — a bus-route modulo puzzle, a program to separate even
+						and odd numbers. Those little exercises taught me that programming is mostly
+						about explaining a problem clearly, and that habit stuck. This site still
+						carries those early posts, because they&rsquo;re honest about where I started.
+					</p>
+					<p>
+						From there I moved into the web: first JavaScript, then TypeScript and React,
+						then the backend and infrastructure that make products real. I joined
+						hexbyte as a full-stack engineer, where I now lead frontend architecture for
+						healthcare products and help run a PDF-rendering microservice that processes
+						thousands of requests a day.
+					</p>
+					<p>
+						Side by side, I kept founding. Blink Eye is a cross-platform eye-care app
+						built with Tauri, React, and Rust. Perfect Prompt is where I work on the
+						technical strategy and Go services behind an AI product. Jowgik lets me lead
+						frontend architecture for Loopency. And RateSheet is my own attempt at
+						digitizing the garment industry&rsquo;s production tracking and payroll.
+					</p>
+					<p>
+						I&rsquo;m also a core maintainer of the official Bengali React docs and a
+						Level 4 Hacktoberfest contributor. I grew up in Chattogram and I&rsquo;m
+						pursuing a BBA in Accounting at the National University of Bangladesh — the
+						accounting training turns out to be useful when your side project starts
+						doing payroll for actual factories.
+					</p>
+				</div>
+			</section>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+			<!-- ============ BY THE NUMBERS ============ -->
+			<section class="section" aria-labelledby="numbers-heading">
+				<header class="section__head">
+					<p class="eyebrow">By the numbers</p>
+					<h2 id="numbers-heading">What the work looks like</h2>
+				</header>
+				<dl class="stats">
+					<div class="stat">
+						<dt>Daily PDF renders</dt>
+						<dd>5,000+</dd>
+					</div>
+					<div class="stat">
+						<dt>Analytics events / day</dt>
+						<dd>50,000+</dd>
+					</div>
+					<div class="stat">
+						<dt>Faster rendering</dt>
+						<dd>40%</dd>
+					</div>
+					<div class="stat">
+						<dt>Adoption lift</dt>
+						<dd>25%</dd>
+					</div>
+				</dl>
+			</section>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+			<!-- ============ CONTACT ============ -->
+			<section class="section section--last" aria-labelledby="contact-heading">
+				<header class="section__head">
+					<p class="eyebrow">Get in touch</p>
+					<h2 id="contact-heading">Let&rsquo;s build something</h2>
+				</header>
+				<p class="contact__lead">
+					The fastest way to reach me is email. I&rsquo;m always happy to talk about
+					frontend architecture, open source, or a product that needs an extra pair of
+					hands.
+				</p>
+				<div class="contact__actions">
+					<a class="btn btn--solid" href={`mailto:${profile.email}`}>Email me</a>
+					<a class="btn" href={profile.github} target="_blank" rel="noopener noreferrer">
+						GitHub &uarr;
+					</a>
+					<a class="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+						LinkedIn &uarr;
+					</a>
+				</div>
+				<SocialLinks />
+			</section>
+		</main>
+		<Footer />
+
+		<style>
+			.about {
+				width: 100%;
+				max-width: 1080px;
+				padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 1.25rem 1rem;
+			}
+			.eyebrow {
+				margin: 0 0 0.9rem;
+				font-family: var(--font-heading);
+				font-weight: 700;
+				text-transform: uppercase;
+				letter-spacing: 0.14em;
+				font-size: 0.72rem;
+				color: var(--accent);
+			}
+
+			/* ---------- Hero ---------- */
+			.about-hero {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+				gap: clamp(1.5rem, 1rem + 4vw, 3.5rem);
+				align-items: start;
+				padding-block-end: clamp(2.5rem, 2rem + 3vw, 4rem);
+				border-block-end: 1px solid var(--line);
+			}
+			.about-hero__name {
+				margin: 0 0 1.1rem;
+				font-size: clamp(2.4rem, 1.7rem + 3.5vw, 4rem);
+				line-height: 0.98;
+				letter-spacing: -0.03em;
+			}
+			.about-hero__lead {
+				font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem);
+				max-inline-size: 60ch;
+				margin: 0 0 1.5rem;
+			}
+			.about-hero__portrait {
+				margin: 0;
+				inline-size: 100%;
+				max-inline-size: 300px;
+				justify-self: end;
+			}
+			.about-hero__portrait :global(img) {
+				inline-size: 100%;
+				block-size: auto;
+				aspect-ratio: 1 / 1;
+				object-fit: cover;
+				border-radius: 16px;
+				border: 1px solid var(--line);
+				box-shadow: var(--box-shadow);
+				display: block;
+			}
+			.facts {
+				margin: 0 0 1.5rem;
+				display: grid;
+				gap: 0;
+				max-inline-size: 560px;
+			}
+			.facts__row {
+				display: grid;
+				grid-template-columns: 120px 1fr;
+				gap: 1rem;
+				padding: 0.6rem 0;
+				border-top: 1px solid var(--line);
+				align-items: baseline;
+			}
+			.facts__row:last-child {
+				border-bottom: 1px solid var(--line);
+			}
+			.facts dt {
+				font-family: var(--font-heading);
+				font-size: 0.75rem;
+				font-weight: 700;
+				letter-spacing: 0.1em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+			.facts dd {
+				margin: 0;
+			}
+			.about-hero__actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem;
+				margin-block-end: 1.25rem;
+			}
+
+			/* ---------- Sections ---------- */
+			.section {
+				padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+				border-block-end: 1px solid var(--line);
+			}
+			.section--last {
+				border-block-end: none;
+			}
+			.section__head {
+				margin-block-end: 2rem;
+			}
+			.section h2 {
+				font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem);
+				letter-spacing: -0.02em;
+				margin: 0;
+			}
+
+			/* ---------- Cards ---------- */
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 1.25rem;
+			}
+			.card {
+				padding: 1.5rem;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--bg-subtle);
+				display: flex;
+				flex-direction: column;
+				gap: 0.6rem;
+			}
+			.card h3 {
+				margin: 0;
+				font-size: 1.15rem;
+			}
+			.card p {
+				margin: 0;
+				color: var(--muted);
+				font-size: 0.95rem;
+				flex: 1;
+			}
+			.card__link {
+				font-family: var(--font-heading);
+				font-weight: 700;
+				font-size: 0.8rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--accent);
+			}
+
+			/* ---------- Prose ---------- */
+			.prose {
+				max-inline-size: 70ch;
+				display: grid;
+				gap: 1rem;
+			}
+			.prose p {
+				margin: 0;
+				color: var(--ink);
+			}
+
+			/* ---------- Stats ---------- */
+			.stats {
+				margin: 0;
+				display: grid;
+				grid-template-columns: repeat(4, 1fr);
+				gap: 1rem;
+			}
+			.stat {
+				padding: 1.25rem;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--bg);
+			}
+			.stat dt {
+				font-family: var(--font-heading);
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 0.08em;
+				text-transform: uppercase;
+				color: var(--muted);
+				margin-block-end: 0.5rem;
+			}
+			.stat dd {
+				margin: 0;
+				font-family: var(--font-heading);
+				font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+				font-weight: 700;
+				color: var(--accent);
+			}
+
+			/* ---------- Contact ---------- */
+			.contact__lead {
+				max-inline-size: 62ch;
+				margin: 0 0 1.5rem;
+				font-size: 1.05rem;
+			}
+			.contact__actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6rem;
+				margin-block-end: 1.5rem;
+			}
+
+			@media (max-width: 900px) {
+				.cards {
+					grid-template-columns: 1fr;
+				}
+				.stats {
+					grid-template-columns: repeat(2, 1fr);
+				}
+			}
+			@media (max-width: 760px) {
+				.about-hero {
+					grid-template-columns: 1fr;
+				}
+				.about-hero__portrait {
+					justify-self: start;
+					max-inline-size: 220px;
+				}
+				.facts__row {
+					grid-template-columns: 1fr;
+					gap: 0.2rem;
+				}
+			}
+		</style>
+	</body>
+</html>

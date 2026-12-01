@@ -1,12 +1,21 @@
 ## Development
 
-When starting the dev server, use background mode:
+Start the dev server from the repo root:
 
-```
-astro dev --background
+```sh
+npm run dev
 ```
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+Then open `http://localhost:4321`.
+
+Other commands:
+
+```sh
+npm run build     # production build to dist/
+npm run preview   # preview the production build
+npm run check     # type-check all Astro/TS files
+npm run astro     # pass-through to the Astro CLI
+```
 
 ## Documentation
 
@@ -16,7 +25,13 @@ Consult these guides before working on related tasks:
 
 - [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
 - [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- [Adding styles](https://docs.astro.build/en/guides/styling/)
+
+## Repository conventions
+
+- Design tokens and component patterns: `docs/standards/frontend.md`.
+- Blog thumbnail palette/style: `docs/standards/blog-thumbnails.md`.
+- Portfolio facts live in `src/data/portfolio.ts` — import them, don't hardcode.
+- Keep content blocks static-first; enhance with vanilla JS instead of adding a
+  client-side framework.

@@ -4,71 +4,201 @@ import HeaderLink from './HeaderLink.astro';
 import SocialLinks from './SocialLinks.astro';
 ---
 
-<header>
-	<nav>
-		<h2 class="brand">
-			<a href="/">{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
+<header class="site-header">
+	<a class="skip-link" href="#main">Skip to content</a>
+	<nav class="nav" aria-label="Primary">
+		<a class="brand" href="/">{SITE_TITLE}</a>
+
+		<input class="nav__checkbox" type="checkbox" id="nav-toggle" aria-label="Toggle navigation menu" />
+		<label class="nav__burger" for="nav-toggle">
+			<span></span>
+			<span></span>
+			<span></span>
+		</label>
+
+		<div class="nav__panel">
+			<ul class="nav__links">
+				<li><HeaderLink href="/">Home</HeaderLink></li>
+				<li><HeaderLink href="/#experience">Experience</HeaderLink></li>
+				<li><HeaderLink href="/#projects">Projects</HeaderLink></li>
+				<li><HeaderLink href="/#hackathons">Hackathons</HeaderLink></li>
+				<li><HeaderLink href="/blog">Blog</HeaderLink></li>
+				<li><HeaderLink href="/about">About</HeaderLink></li>
+			</ul>
+			<SocialLinks />
 		</div>
-		<SocialLinks />
 	</nav>
 </header>
 
 <style>
-	header {
+	.site-header {
 		position: sticky;
 		top: 0;
 		z-index: 50;
-		margin: 0;
-		padding: 0 1.25em;
-		background: rgba(255, 255, 255, 0.82);
+		background: rgba(255, 255, 255, 0.86);
 		backdrop-filter: saturate(180%) blur(10px);
 		-webkit-backdrop-filter: saturate(180%) blur(10px);
 		border-bottom: 1px solid var(--line);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-	.brand a {
+	.skip-link {
+		position: absolute;
+		inset-inline-start: 1rem;
+		inset-block-start: -4rem;
+		z-index: 100;
+		padding: 0.6em 1em;
+		background: var(--ink);
+		color: #fff;
+		font-family: var(--font-heading);
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 		text-decoration: none;
-		letter-spacing: -0.01em;
+		border-radius: 8px;
+		transition: inset-block-start 0.15s ease;
 	}
-	nav {
+	.skip-link:focus-visible {
+		inset-block-start: 0.75rem;
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.nav {
+		position: relative;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
 		max-width: 1080px;
 		margin: 0 auto;
+		padding: 0 1.25em;
+		min-block-size: 64px;
 	}
-	nav a {
-		padding: 1.1em 0.4em;
+	.brand {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: 1rem;
+		letter-spacing: -0.01em;
 		color: var(--ink);
-		border-bottom: 2px solid transparent;
+		text-decoration: none;
+		white-space: nowrap;
+		padding-block: 0.6em;
+	}
+	.brand:hover {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.nav__links {
+		list-style: none;
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 0.15rem;
+		margin: 0;
+		padding: 0;
+	}
+	.nav__links a {
+		display: inline-block;
+		padding: 0.55em 0.65em;
+		color: var(--ink);
 		text-decoration: none;
 		font-weight: 500;
+		font-size: 0.92rem;
+		border-bottom: 2px solid transparent;
 		transition: color 0.15s ease, border-color 0.15s ease;
 	}
-	nav a:hover {
+	.nav__links a:hover {
 		color: var(--accent);
-	}
-	nav a.active {
 		text-decoration: none;
+	}
+	.nav__links a.active {
 		color: var(--ink);
 		border-bottom-color: var(--accent);
 	}
-	.social-links,
-	.social-links a {
+	.nav__panel {
 		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-inline-start: auto;
 	}
-	@media (max-width: 720px) {
-		.social-links {
+
+	/* Mobile menu (checkbox hack — no JS required) */
+	.nav__checkbox {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		opacity: 0;
+		overflow: hidden;
+	}
+	.nav__burger {
+		display: none;
+		flex-direction: column;
+		justify-content: center;
+		gap: 5px;
+		inline-size: 40px;
+		block-size: 40px;
+		padding: 8px;
+		border: 1px solid var(--line);
+		border-radius: 8px;
+		cursor: pointer;
+	}
+	.nav__burger span {
+		display: block;
+		block-size: 2px;
+		inline-size: 100%;
+		background: var(--ink);
+		transition: transform 0.2s ease, opacity 0.2s ease;
+	}
+	.nav__checkbox:focus-visible ~ .nav__burger {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+	.nav__checkbox:checked ~ .nav__burger span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+	.nav__checkbox:checked ~ .nav__burger span:nth-child(2) {
+		opacity: 0;
+	}
+	.nav__checkbox:checked ~ .nav__burger span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	@media (max-width: 900px) {
+		.nav__burger {
+			display: flex;
+		}
+		.nav__panel {
+			position: absolute;
+			inset-inline: 0;
+			top: 100%;
 			display: none;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.5rem;
+			padding: 1rem 1.25em 1.25rem;
+			background: var(--bg);
+			border-bottom: 1px solid var(--line);
+			box-shadow: var(--box-shadow);
+		}
+		.nav__checkbox:checked ~ .nav__panel {
+			display: flex;
+		}
+		.nav__links {
+			flex-direction: column;
+			align-items: flex-start;
+			width: 100%;
+			gap: 0;
+		}
+		.nav__links li {
+			width: 100%;
+		}
+		.nav__links a {
+			display: block;
+			width: 100%;
+			padding: 0.7em 0.25em;
+			border-bottom: 1px solid var(--line);
+		}
+		.nav__links li:last-child a {
+			border-bottom: none;
 		}
 	}
 </style>

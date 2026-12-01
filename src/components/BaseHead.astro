@@ -3,18 +3,19 @@
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
-import FallbackImage from '../assets/blog-placeholder-1.jpg';
+import FallbackImage from '../assets/blog-thumbnails/default-cover.jpg';
 import { SITE_TITLE } from '../consts';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	type?: 'website' | 'article';
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const { title, description, image = FallbackImage, type = 'website' } = Astro.props;
 ---
 
 <!-- Global Metadata -->
@@ -30,6 +31,7 @@ const { title, description, image = FallbackImage } = Astro.props;
 	href={new URL('rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
+<meta name="theme-color" content="#ffffff" />
 
 <!--
   Fonts (Figma font-pairing #3: Space Mono + Plus Jakarta Sans).
@@ -51,11 +53,96 @@ const { title, description, image = FallbackImage } = Astro.props;
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
+<meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={new URL(image.src, Astro.site ?? Astro.url)} />
 
-<!-- Twitter -->
+<!-- Open Graph / Twitter extras -->
+<meta property="og:site_name" content={SITE_TITLE} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+
+<script>
+	// Progressive enhancement for the static copy/share controls.
+	// Everything here is optional: the platform share links and the mailto
+	// fallbacks work without JS.
+	interface NomanWindow extends Window {
+		__nomanEnhancements?: boolean;
+	}
+
+	const win = window as NomanWindow;
+	if (!win.__nomanEnhancements) {
+		win.__nomanEnhancements = true;
+
+		async function copyText(text: string): Promise<void> {
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				await navigator.clipboard.writeText(text);
+				return;
+			}
+			// Insecure-context fallback.
+			const textarea = document.createElement('textarea');
+			textarea.value = text;
+			textarea.style.position = 'fixed';
+			textarea.style.opacity = '0';
+			document.body.appendChild(textarea);
+			textarea.select();
+			try {
+				document.execCommand('copy');
+			} finally {
+				document.body.removeChild(textarea);
+			}
+		}
+
+		function flashCopied(button: HTMLElement): void {
+			const label = button.querySelector('[data-copy-label]');
+			const original = label ? label.textContent!.trim() : '';
+			button.classList.add('is-copied');
+			if (label && original) label.textContent = 'Copied!';
+			window.setTimeout(() => {
+				button.classList.remove('is-copied');
+				if (label && original) label.textContent = original;
+			}, 1800);
+		}
+
+		document.addEventListener('click', async (event: MouseEvent) => {
+			const target = event.target;
+			if (!(target instanceof Element)) return;
+
+			const copyButton = target.closest<HTMLElement>('[data-copy-link]');
+			if (copyButton) {
+				event.preventDefault();
+				try {
+					await copyText(copyButton.dataset.copyLink || '');
+					flashCopied(copyButton);
+				} catch {
+					window.location.href = `mailto:${copyButton.dataset.copyLink || ''}`;
+				}
+				return;
+			}
+
+			const nativeButton = target.closest<HTMLElement>('[data-native-share]');
+			if (nativeButton && 'share' in navigator) {
+				event.preventDefault();
+				try {
+					await navigator.share({
+						title: nativeButton.dataset.shareTitle || undefined,
+						text: nativeButton.dataset.shareText || undefined,
+						url: nativeButton.dataset.shareUrl || undefined,
+					});
+				} catch {
+					// User dismissed the share sheet.
+				}
+			}
+		});
+
+		// Reveal the native share button only where the Web Share API exists.
+		if ('share' in navigator) {
+			document.querySelectorAll<HTMLElement>('[data-native-share]').forEach((el) => {
+				el.removeAttribute('hidden');
+			});
+		}
+	}
+</script>
