@@ -28,7 +28,7 @@
 		0 16px 32px rgba(var(--gray), 33%);
 }
 body {
-	font-family: var(--font-atkinson);
+	font-family: var(--font-body);
 	margin: 0;
 	padding: 0;
 	text-align: left;
@@ -37,8 +37,11 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
-	line-height: 1.7;
+	font-size: 18px;
+	line-height: 1.65;
+	font-optical-sizing: auto;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 main {
 	width: 720px;
@@ -54,7 +57,11 @@ h5,
 h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
-	line-height: 1.2;
+	line-height: 1.15;
+	font-family: var(--font-heading);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	text-wrap: balance;
 }
 h1 {
 	font-size: 3.052em;
@@ -84,6 +91,7 @@ a:hover {
 }
 p {
 	margin-bottom: 1em;
+	text-wrap: pretty;
 }
 .prose p {
 	margin-bottom: 2em;

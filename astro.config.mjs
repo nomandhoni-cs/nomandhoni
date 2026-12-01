@@ -18,27 +18,27 @@ export default defineConfig({
 		partytown(),
 	],
 	fonts: [
+		// Headings — Pairing 8 from Figma's font-pairings list. Condensed sans for professional hierarchy.
 		{
-			provider: fontProviders.local(),
-			name: 'Atkinson',
-			cssVariable: '--font-atkinson',
+			provider: fontProviders.google(),
+			name: 'Oswald',
+			cssVariable: '--font-heading',
+			weights: [400, 700],
+			styles: ['normal'],
+			subsets: ['latin'],
+			formats: ['woff2'],
 			fallbacks: ['sans-serif'],
-			options: {
-				variants: [
-					{
-						src: ['./src/assets/fonts/atkinson-regular.woff'],
-						weight: 400,
-						style: 'normal',
-						display: 'swap',
-					},
-					{
-						src: ['./src/assets/fonts/atkinson-bold.woff'],
-						weight: 700,
-						style: 'normal',
-						display: 'swap',
-					},
-				],
-			},
+		},
+		// Body — readable serif for portfolio + long-form blog posts.
+		{
+			provider: fontProviders.google(),
+			name: 'Source Serif 4',
+			cssVariable: '--font-body',
+			weights: [400, 700],
+			styles: ['normal', 'italic'],
+			subsets: ['latin'],
+			formats: ['woff2'],
+			fallbacks: ['Georgia', 'serif'],
 		},
 	],
 	// Deploy to Cloudflare Workers — https://docs.astro.build/en/guides/integrations-guide/cloudflare/
