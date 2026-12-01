@@ -37,11 +37,11 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ HERO ============ -->
 			<section class="hero" aria-labelledby="hero-name">
 				<div class="hero__intro">
-					<p class="eyebrow">Portfolio &amp; Writing — Full-Stack Engineer</p>
+					<p class="eyebrow">Portfolio &amp; Writing · Full-Stack Engineer</p>
 					<h1 id="hero-name" class="hero__name">Abdullah Al Noman</h1>
 					<p class="hero__lead">
-						I design and build web products end to end — frontend architecture, backend
-						services, and the real-world workflows around them. Currently full-stack at
+						I design and build web products end to end, from frontend architecture to backend
+						services and the real-world workflows around them. Currently full-stack at
 						<strong>hexbyte</strong>, founding frontend at <strong>Jowgik</strong>, technical
 						co-founder at <strong>Perfect Prompt</strong>, and founder of <strong>Blink Eye</strong>.
 					</p>
@@ -52,11 +52,12 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 					</div>
 					<ul class="hero__links" aria-label="Profiles">
 						<li><a href={profile.github}>GitHub</a></li>
+						<li><a href={profile.youtube}>YouTube</a></li>
 						<li><a href="https://blinkeye.app/en">Blink Eye</a></li>
 						<li><a href="https://bn.react.dev">Bengali React docs</a></li>
 					</ul>
 					<p class="hero__tagline">
-						Based in {profile.location} — the whole earth is my playground.
+						Based in {profile.location}, the whole earth is my playground.
 					</p>
 				</div>
 				<figure class="hero__portrait">
@@ -74,7 +75,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ 01 EXPERIENCE ============ -->
 			<section class="section" id="experience" aria-labelledby="experience-heading">
 				<header class="section__head">
-					<p class="eyebrow">01 — Experience</p>
+					<p class="eyebrow">01 · Experience</p>
 					<h2 id="experience-heading">Where I&rsquo;ve worked</h2>
 				</header>
 				<ol class="timeline">
@@ -117,24 +118,36 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ 02 PROJECTS ============ -->
 			<section class="section" id="projects" aria-labelledby="projects-heading">
 				<header class="section__head">
-					<p class="eyebrow">02 — Projects</p>
+					<p class="eyebrow">02 · Projects</p>
 					<h2 id="projects-heading">Things I&rsquo;ve built</h2>
+					<p class="section__sub">
+						Every project below has a demo on my YouTube channel. Tap the thumbnail
+						to watch it.
+					</p>
 				</header>
 				<div class="wf">
 					<WorkFilter tags={filterTags} />
 					<ul class="wf__list">
 						{
 							projects.map((p) => (
-								<li class="wf__item" data-wf-item data-tags={p.tags.join(',')}>
-									<a
-										class="wf__link"
-										href={p.href ?? p.repo ?? '#projects'}
-										{...(p.href ?? p.repo
-											? { target: '_blank', rel: 'noopener noreferrer' }
-											: {})}
-									>
+								<li
+									class:list={['wf__item', { 'wf__item--no-video': !p.video }]}
+									data-wf-item
+									data-tags={p.tags.join(',')}
+								>
+									<div class="wf__body">
 										<div class="wf__row">
-											<h3 class="wf__title">{p.title}</h3>
+											<h3 class="wf__title">
+												<a
+													class="wf__title-link"
+													href={p.href ?? p.repo ?? '#projects'}
+													{...(p.href ?? p.repo
+														? { target: '_blank', rel: 'noopener noreferrer' }
+														: {})}
+												>
+													{p.title}
+												</a>
+											</h3>
 											<span class="wf__year">{p.year}</span>
 										</div>
 										<p class="wf__role">{p.role}</p>
@@ -144,18 +157,75 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 												<li class="wf__tag">{t}</li>
 											))}
 										</ul>
-									</a>
+										<ul class="wf__links" aria-label="Project links">
+											{p.href && (
+												<li>
+													<a href={p.href} target="_blank" rel="noopener noreferrer">
+														Visit site &uarr;
+													</a>
+												</li>
+											)}
+											{p.repo && (
+												<li>
+													<a href={p.repo} target="_blank" rel="noopener noreferrer">
+														Source &uarr;
+													</a>
+												</li>
+											)}
+											{p.video && (
+												<li>
+													<a
+														class="wf__watch"
+														href={`https://www.youtube.com/watch?v=${p.video.id}`}
+														target="_blank"
+														rel="noopener noreferrer"
+													>
+														<span aria-hidden="true">&#9654;</span> Watch demo
+													</a>
+												</li>
+											)}
+										</ul>
+									</div>
+									{p.video && (
+										<a
+											class="wf__video"
+											href={`https://www.youtube.com/watch?v=${p.video.id}`}
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label={`Watch ${p.video.title} on YouTube (${p.video.duration})`}
+										>
+											<img
+												src={`https://i.ytimg.com/vi/${p.video.id}/hqdefault.jpg`}
+												alt={`${p.video.title} video thumbnail`}
+												width="480"
+												height="360"
+												loading="lazy"
+												decoding="async"
+											/>
+											<span class="wf__play" aria-hidden="true">
+												&#9654;
+											</span>
+											<span class="wf__duration" aria-hidden="true">
+												{p.video.duration}
+											</span>
+										</a>
+									)}
 								</li>
 							))
 						}
 					</ul>
+					<p class="wf__more">
+						<a href={profile.youtubePlaylist} target="_blank" rel="noopener noreferrer">
+							Watch all project demos on YouTube &rarr;
+						</a>
+					</p>
 				</div>
 			</section>
 
 			<!-- ============ 03 HACKATHONS ============ -->
 			<section class="section" id="hackathons" aria-labelledby="hackathons-heading">
 				<header class="section__head">
-					<p class="eyebrow">03 — Hackathons &amp; awards</p>
+					<p class="eyebrow">03 · Hackathons &amp; awards</p>
 					<h2 id="hackathons-heading">Hackathons &amp; open source</h2>
 				</header>
 				<div class="grid-2">
@@ -165,11 +235,22 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 							{
 								hackathons.map((h) => (
 									<li>
-										<strong>{h.result}</strong> — {h.event},{' '}
+										<strong>{h.result}</strong>, {h.event},{' '}
 										<a href={h.url} target="_blank" rel="noopener noreferrer">
 											<strong>{h.title}</strong>
 										</a>
 										<p class="block__note">{h.description}</p>
+										{h.video && (
+											<p class="block__note">
+												<a
+													href={`https://www.youtube.com/watch?v=${h.video.id}`}
+													target="_blank"
+													rel="noopener noreferrer"
+												>
+													&#9654; Watch demo ({h.video.duration})
+												</a>
+											</p>
+										)}
 									</li>
 								))
 							}
@@ -181,7 +262,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 							{
 								recognition.map((r) => (
 									<li>
-										<strong>{r.title}</strong> — {r.description}{' '}
+										<strong>{r.title}</strong>, {r.description}{' '}
 										<a href={r.url} target="_blank" rel="noopener noreferrer">
 											{new URL(r.url).hostname}
 										</a>
@@ -196,7 +277,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ 04 WRITING ============ -->
 			<section class="section" id="writing" aria-labelledby="writing-heading">
 				<header class="section__head">
-					<p class="eyebrow">04 — Writing</p>
+					<p class="eyebrow">04 · Writing</p>
 					<h2 id="writing-heading">Occasional notes</h2>
 				</header>
 				<ul class="writing">
@@ -220,7 +301,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ 05 SKILLS ============ -->
 			<section class="section" id="skills" aria-labelledby="skills-heading">
 				<header class="section__head">
-					<p class="eyebrow">05 — Toolbox</p>
+					<p class="eyebrow">05 · Toolbox</p>
 					<h2 id="skills-heading">Skills</h2>
 				</header>
 				<dl class="skills">
@@ -238,7 +319,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 			<!-- ============ 06 EDUCATION ============ -->
 			<section class="section" id="education" aria-labelledby="education-heading">
 				<header class="section__head">
-					<p class="eyebrow">06 — Education</p>
+					<p class="eyebrow">06 · Education</p>
 					<h2 id="education-heading">Education</h2>
 				</header>
 				<div class="edu">
@@ -384,6 +465,11 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				letter-spacing: 0.04em;
 				text-transform: uppercase;
 			}
+			.section__sub {
+				margin: 0.6rem 0 0;
+				color: var(--muted);
+				max-inline-size: 62ch;
+			}
 
 			/* ---------- Experience timeline ---------- */
 			.timeline {
@@ -445,23 +531,28 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				gap: 0;
 			}
 			.wf__item {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) 240px;
+				gap: 1.5rem;
+				align-items: start;
 				border-top: 1px solid var(--line);
+				padding: 1.5rem 0.25rem;
 				transition: background 0.15s ease;
+			}
+			.wf__item[hidden] {
+				display: none;
 			}
 			.wf__item:last-child {
 				border-bottom: 1px solid var(--line);
 			}
-			.wf__link {
-				display: block;
-				padding: 1.5rem 0.25rem;
-				color: inherit;
-				text-decoration: none;
-				transition: background 0.15s ease, padding 0.15s ease;
-			}
-			.wf__link:hover {
+			.wf__item:hover {
 				background: var(--bg-subtle);
-				padding-inline: 1rem;
-				text-decoration: none;
+			}
+			.wf__item--no-video {
+				grid-template-columns: minmax(0, 1fr);
+			}
+			.wf__body {
+				min-inline-size: 0;
 			}
 			.wf__row {
 				display: flex;
@@ -474,10 +565,15 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				font-size: 1.4rem;
 				font-weight: 700;
 				color: var(--ink);
+			}
+			.wf__title-link {
+				color: inherit;
+				text-decoration: none;
 				transition: color 0.15s ease;
 			}
-			.wf__link:hover .wf__title {
+			.wf__title-link:hover {
 				color: var(--accent);
+				text-decoration: none;
 			}
 			.wf__year {
 				font-family: var(--font-heading);
@@ -501,7 +597,7 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				display: flex;
 				flex-wrap: wrap;
 				gap: 0.4rem;
-				margin: 0;
+				margin: 0 0 0.9rem;
 				padding: 0;
 			}
 			.wf__tag {
@@ -514,6 +610,96 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				border: 1px solid var(--line);
 				padding: 0.25em 0.6em;
 				border-radius: 999px;
+			}
+			.wf__links {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem 1.25rem;
+				margin: 0;
+				padding: 0;
+				font-family: var(--font-heading);
+				font-size: 0.82rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+			}
+			.wf__links a {
+				color: var(--muted);
+				text-decoration: none;
+				transition: color 0.15s ease;
+			}
+			.wf__links a:hover {
+				color: var(--accent);
+				text-decoration: none;
+			}
+			.wf__links .wf__watch {
+				color: var(--accent);
+			}
+			.wf__links .wf__watch:hover {
+				color: var(--ink);
+			}
+			.wf__video {
+				position: relative;
+				display: block;
+				overflow: hidden;
+				border: 1px solid var(--line);
+				border-radius: 12px;
+				background: var(--bg-subtle);
+				aspect-ratio: 16 / 9;
+				text-decoration: none;
+			}
+			.wf__video img {
+				display: block;
+				inline-size: 100%;
+				block-size: 100%;
+				object-fit: cover;
+				border-radius: 0;
+				transition: transform 0.2s ease;
+			}
+			.wf__video:hover img {
+				transform: scale(1.02);
+			}
+			.wf__play {
+				position: absolute;
+				inset-block-start: 50%;
+				inset-inline-start: 50%;
+				transform: translate(-50%, -50%);
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				inline-size: 44px;
+				block-size: 44px;
+				border-radius: 999px;
+				background: var(--accent);
+				color: var(--accent-ink);
+				font-size: 0.9rem;
+				box-shadow: var(--box-shadow);
+				transition: background 0.15s ease;
+			}
+			.wf__video:hover .wf__play {
+				background: var(--ink);
+			}
+			.wf__duration {
+				position: absolute;
+				inset-block-end: 0.5rem;
+				inset-inline-end: 0.5rem;
+				font-family: var(--font-heading);
+				font-size: 0.7rem;
+				font-weight: 700;
+				letter-spacing: 0.04em;
+				color: #fff;
+				background: rgba(17, 17, 17, 0.85);
+				padding: 0.2em 0.5em;
+				border-radius: 6px;
+			}
+			.wf__more {
+				margin: 1.5rem 0 0;
+				font-family: var(--font-heading);
+				font-weight: 700;
+				font-size: 0.85rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
 			}
 
 			/* ---------- Hackathons / open source ---------- */
@@ -661,6 +847,12 @@ const filterTags = ['All', ...Array.from(new Set(projects.flatMap((p) => p.tags)
 				.hero__portrait {
 					justify-self: start;
 					max-inline-size: 220px;
+				}
+				.wf__item {
+					grid-template-columns: 1fr;
+				}
+				.wf__video {
+					max-inline-size: 480px;
 				}
 				.grid-2 {
 					grid-template-columns: 1fr;

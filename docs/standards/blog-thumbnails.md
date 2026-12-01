@@ -8,9 +8,9 @@ recreated later without guessing.
 
 | Token | Hex | Usage |
 | --- | --- | --- |
-| Cream | `#f6f5f2` | Background — always this, never pure white |
+| Cream | `#f6f5f2` | Background, always this, never pure white |
 | Ink | `#111111` | Primary shapes and line art |
-| Vermilion | `#d63a1c` | Single accent — exactly **one** accent element per image |
+| Vermilion | `#d63a1c` | Single accent, exactly **one** accent element per image |
 | Hairline | `#e7e5e0` | Optional thin rules / grids |
 | Muted | `#6b6b66` | Secondary shapes (use sparingly) |
 
@@ -95,7 +95,7 @@ composition
 2. Build the prompt from §4 using the subject ideas in §5.
 3. Generate the image, save it as `src/assets/blog-thumbnails/<slug>.jpg`.
 4. Point `heroImage` at it in the post frontmatter.
-5. Run `npm run build` — Astro optimizes the image into `/_astro/*.webp` automatically.
+5. Run `npm run build`, Astro optimizes the image into `/_astro/*.webp` automatically.
 
 ## 8. Existing thumbnails (reference)
 

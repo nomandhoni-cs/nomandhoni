@@ -5,11 +5,11 @@ component so new pages match the existing ones.
 
 ## 1. Stack
 
-- **Astro 7**, fully static output. There is no client framework runtime — interactive
+- **Astro 7**, fully static output. There is no client framework runtime, interactive
   bits (copy-email, share, work filter) are progressive-enhancement vanilla JS.
 - **Cloudflare Workers** adapter (`@astrojs/cloudflare`).
 - **MDX** for blog posts, **@astrojs/rss** for the feed, **@astrojs/sitemap** for SEO.
-- No Tailwind — styling is hand-written CSS with custom properties in `src/styles/global.css`.
+- No Tailwind, styling is hand-written CSS with custom properties in `src/styles/global.css`.
 
 Commands:
 
@@ -73,7 +73,7 @@ Display headings on pages use fluid clamps instead, e.g.
 - Page container: `max-width: 1080px`, centered, padding `1.25rem`.
 - Blog prose: `max-width: 720px`; post header `760px`.
 - Sticky header: `min-height: 64px`, translucent white + blur, `border-bottom: 1px solid var(--line)`.
-- `html { scroll-behavior: smooth; scroll-padding-top: 5rem; }` — account for the sticky header on anchor links.
+- `html { scroll-behavior: smooth; scroll-padding-top: 5rem; }`, account for the sticky header on anchor links.
 - Breakpoints: `720px` (type/header), `760px` (grids/hero), `900px` (mobile nav).
 
 ### Section pattern
@@ -81,7 +81,7 @@ Display headings on pages use fluid clamps instead, e.g.
 ```astro
 <section class="section" id="experience" aria-labelledby="experience-heading">
   <header class="section__head">
-    <p class="eyebrow">01 — Experience</p>
+    <p class="eyebrow">01 · Experience</p>
     <h2 id="experience-heading">Where I&rsquo;ve worked</h2>
   </header>
   ...
@@ -96,8 +96,8 @@ Display headings on pages use fluid clamps instead, e.g.
 
 ### Buttons (global.css)
 
-- `.btn` — solid ink pill (`.btn--solid` is the same look; use it for the primary action).
-- `.btn--ghost` — transparent with a hairline border.
+- `.btn`, solid ink pill (`.btn--solid` is the same look; use it for the primary action).
+- `.btn--ghost`, transparent with a hairline border.
 - Hover/focus: accent background + border, `outline: 2px solid var(--accent)` on `:focus-visible`.
 
 ### Chips / tags
@@ -131,7 +131,7 @@ Display headings on pages use fluid clamps instead, e.g.
 
 ## 5. Content & data
 
-- Portfolio facts live in `src/data/portfolio.ts` — do not duplicate them in pages.
+- Portfolio facts live in `src/data/portfolio.ts`, do not duplicate them in pages.
 - Blog posts live in `src/content/blog/*.md` and are typed by `src/content.config.ts`.
 - Post frontmatter: `title`, `description`, `pubDate`, `updatedDate?`, `heroImage?`,
   `category?`, `tags?`.
@@ -140,7 +140,7 @@ Display headings on pages use fluid clamps instead, e.g.
 ## 6. Static-first blocks (important)
 
 Every content block is static HTML rendered by Astro. Interactivity is layered on with
-small vanilla scripts — no React, no client framework runtime.
+small vanilla scripts, no React, no client framework runtime.
 
 - **Copy-email**: `src/components/CopyEmail.astro` renders a real `<button>`; the script
   in `BaseHead.astro` performs the clipboard copy and swaps the label. A `<noscript>`
@@ -157,7 +157,7 @@ Rules for new interactive behavior:
 - Keep the markup static and usable without JS; enhance it.
 - Use event delegation from a single script (the `BaseHead` script for copy/share, or a
   component-local `<script>` for component-specific behavior).
-- Never put portfolio/blog content inside a JS-only block — no-JS and SSR must still
+- Never put portfolio/blog content inside a JS-only block, no-JS and SSR must still
   show the content.
 - Prefer `hidden` / `aria-pressed` / `is-active` over inline styles.
 
@@ -181,12 +181,12 @@ Rules for new interactive behavior:
 - Don't rely on color alone (accent is always paired with text or an icon).
 - Respect `prefers-reduced-motion` for any future animation.
 
-## 9. Adding a new route — checklist
+## 9. Adding a new route, checklist
 
 1. Create `src/pages/<route>.astro` with `<Header />` and `<Footer />`.
 2. Add `<BaseHead title description />` and a `<main>` with a max-width container.
 3. Use the section pattern (eyebrow + h2 + hairline) and existing classes.
-4. Pull data from `src/data/portfolio.ts` or `getCollection('blog')` — don't inline facts.
+4. Pull data from `src/data/portfolio.ts` or `getCollection('blog')`, don't inline facts.
 5. Add nav entry in `src/components/Header.astro` only if it is a top-level destination.
 6. Responsive: check `760px` and `900px` breakpoints; add mobile rules where grids collapse.
 7. Run `npm run build` and verify `200`s for the new route.
