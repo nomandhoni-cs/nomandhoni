@@ -1,10 +1,54 @@
 ---
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import CopyEmail from '../components/react/CopyEmail.tsx';
+import WorkFilter from '../components/react/WorkFilter.tsx';
 import profileImage from '../assets/noman-dhoni.webp';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+// Portfolio data — surfaced through the interactive React filter below.
+const projects = [
+	{
+		title: 'RateSheet',
+		year: '2025',
+		role: 'Founder & Lead Engineer',
+		description:
+			'Real-time multi-tenant SaaS for garment production tracking & payroll — dynamic piece-rate and role-based access control.',
+		tags: ['Web', 'Product'],
+		href: 'https://creator.blinkeye.app',
+	},
+	{
+		title: 'MyLocalAI',
+		year: '2024',
+		role: 'Creator',
+		description:
+			'On-device AI browser extension built on Gemini Nano — private, local-first storage, no server round-trips.',
+		tags: ['AI', 'Web'],
+	},
+	{
+		title: 'Blink Eye',
+		year: '2024',
+		role: 'Founder & Core Developer',
+		description:
+			'Cross-platform eye-care app that helps people protect their vision during long screen sessions.',
+		tags: ['Product'],
+	},
+	{
+		title: 'better-auth-hono',
+		year: '2024',
+		role: 'Maintainer',
+		description: 'Dockerized JWT authentication, adopted by 5+ teams as their auth foundation.',
+		tags: ['Open Source'],
+	},
+];
 ---
 
 <!doctype html>
@@ -15,372 +59,597 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main class="home">
-			<!-- Hero / intro -->
-			<section class="intro" aria-labelledby="intro-heading">
-				<div class="intro__text">
-					<p class="eyebrow">Full-Stack Software Engineer</p>
-					<h1 id="intro-heading">Abdullah Al Noman</h1>
-					<p class="lead">
-						I build web products end to end — frontend architecture, backend services, and the
-						real-world workflows around them. Currently full-stack at <strong>hexbyte</strong>,
-						founding frontend at <strong>Jowgik</strong>, technical co-founder at
-						<strong>Perfect Prompt</strong>, and founder of <strong>Blink Eye</strong>.
+			<!-- ============ HERO ============ -->
+			<section class="hero" aria-labelledby="hero-name">
+				<div class="hero__intro">
+					<p class="eyebrow">Portfolio &amp; Writing — Full-Stack Engineer</p>
+					<h1 id="hero-name" class="hero__name">Abdullah Al Noman</h1>
+					<p class="hero__lead">
+						I design and build web products end to end — frontend architecture, backend
+						services, and the real-world workflows around them. Currently full-stack at
+						<strong>hexbyte</strong>, founding frontend at <strong>Jowgik</strong>, technical
+						co-founder at <strong>Perfect Prompt</strong>, and founder of <strong>Blink Eye</strong>.
 					</p>
-					<p class="intro__links">
-						<a class="button" href="/blog">Read the blog</a>
-						<a class="button button--ghost" href="mailto:alnoman.dhoni@gmail.com">Contact</a>
-					</p>
-					<ul class="contact" aria-label="Contact and profiles">
+					<div class="hero__actions">
+						<a class="btn btn--solid" href="#work">View work</a>
+						<a class="btn" href="#writing">Read writing</a>
+						<CopyEmail client:only="react" email="alnoman.dhoni@gmail.com" />
+						<noscript>
+							<a class="btn btn--ghost" href="mailto:alnoman.dhoni@gmail.com"
+								>alnoman.dhoni@gmail.com</a
+							>
+						</noscript>
+					</div>
+					<ul class="hero__links" aria-label="Profiles">
 						<li><a href="https://github.com/nomandhoni-cs">GitHub</a></li>
 						<li><a href="https://creator.blinkeye.app">Blink Eye</a></li>
 						<li><a href="https://bn.react.dev">Bengali React docs</a></li>
 					</ul>
 				</div>
-				<figure class="portrait portrait--hero">
+				<figure class="hero__portrait">
 					<Image
 						src={profileImage}
 						alt="Portrait of Abdullah Al Noman"
-						width={510}
-						height={510}
+						width={440}
+						height={440}
 						loading="eager"
 						fetchpriority="high"
 					/>
-					<figcaption>Photo of me</figcaption>
 				</figure>
 			</section>
 
-			<div class="home-grid">
-				<!-- EXPERIENCE (left column) -->
-				<section class="experience" id="experience" aria-labelledby="experience-heading">
-					<h2 id="experience-heading">Experience</h2>
-					<ol class="timeline">
-						<li>
-							<article class="role">
-								<header>
-									<h3>Full-Stack Software Engineer</h3>
-									<p class="role__org">hexbyte</p>
-									<p class="role__dates"><time>Aug. 2025 – Present</time></p>
-								</header>
-							</article>
-						</li>
-						<li>
-							<article class="role">
-								<header>
-									<h3>Founding Frontend Developer (Part-time)</h3>
-									<p class="role__org">Jowgik</p>
-									<p class="role__dates"><time>Feb. 2026 – Present</time></p>
-								</header>
-							</article>
-						</li>
-						<li>
-							<article class="role">
-								<header>
-									<h3>Technical Co-Founder</h3>
-									<p class="role__org">Perfect Prompt</p>
-									<p class="role__dates"><time>Mar. 2026 – Present</time></p>
-								</header>
-							</article>
-						</li>
-						<li>
-							<article class="role">
-								<header>
-									<h3>Founder &amp; Core Developer</h3>
-									<p class="role__org">Blink Eye</p>
-									<p class="role__dates"><time>Jan. 2024 – Present</time></p>
-								</header>
-							</article>
-						</li>
-					</ol>
-				</section>
+			<!-- ============ SELECTED WORK ============ -->
+			<section class="section" id="work" aria-labelledby="work-heading">
+				<header class="section__head">
+					<p class="eyebrow">01 — Selected work</p>
+					<h2 id="work-heading">Things I&rsquo;ve built</h2>
+				</header>
+				<div class="wf">
+					<WorkFilter client:only="react" projects={projects} />
+					<ul class="wf__list">
+						{
+							projects.map((p) => (
+								<li class="wf__item" data-wf-item data-tags={p.tags.join(',')}>
+									<a
+										class="wf__link"
+										href={p.href ?? '#work'}
+										{...(p.href ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+									>
+										<div class="wf__row">
+											<h3 class="wf__title">{p.title}</h3>
+											<span class="wf__year">{p.year}</span>
+										</div>
+										<p class="wf__role">{p.role}</p>
+										<p class="wf__desc">{p.description}</p>
+										<ul class="wf__tags" aria-label="Disciplines">
+											{p.tags.map((t) => (
+												<li class="wf__tag">{t}</li>
+											))}
+										</ul>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</section>
 
-				<!-- Side column -->
-				<aside class="side" aria-label="Profile, recognition, projects, education, skills">
-					<figure class="portrait">
-						<Image src={profileImage} alt="Portrait of Abdullah Al Noman" width={320} height={320} loading="lazy" />
-					</figure>
+			<!-- ============ EXPERIENCE ============ -->
+			<section class="section" id="experience" aria-labelledby="experience-heading">
+				<header class="section__head">
+					<p class="eyebrow">02 — Experience</p>
+					<h2 id="experience-heading">Where I&rsquo;ve worked</h2>
+				</header>
+				<ol class="timeline">
+					<li class="role">
+						<h3>Full-Stack Software Engineer</h3>
+						<p class="role__org">hexbyte</p>
+						<p class="role__dates"><time>Aug. 2025 – Present</time></p>
+					</li>
+					<li class="role">
+						<h3>Founding Frontend Developer <span class="role__meta">(Part-time)</span></h3>
+						<p class="role__org">Jowgik</p>
+						<p class="role__dates"><time>Feb. 2026 – Present</time></p>
+					</li>
+					<li class="role">
+						<h3>Technical Co-Founder</h3>
+						<p class="role__org">Perfect Prompt</p>
+						<p class="role__dates"><time>Mar. 2026 – Present</time></p>
+					</li>
+					<li class="role">
+						<h3>Founder &amp; Core Developer</h3>
+						<p class="role__org">Blink Eye</p>
+						<p class="role__dates"><time>Jan. 2024 – Present</time></p>
+					</li>
+				</ol>
+			</section>
 
-					<section class="block" id="hackathons" aria-labelledby="hackathons-heading">
-						<h2 id="hackathons-heading">Hackathons</h2>
+			<!-- ============ WRITING ============ -->
+			<section class="section" id="writing" aria-labelledby="writing-heading">
+				<header class="section__head">
+					<p class="eyebrow">03 — Writing</p>
+					<h2 id="writing-heading">Occasional notes</h2>
+				</header>
+				<ul class="writing">
+					{
+						posts.map((post) => (
+							<li class="writing__item">
+								<a class="writing__link" href={`/blog/${post.id}/`}>
+									<span class="writing__title">{post.data.title}</span>
+									<span class="writing__date">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<span class="writing__desc">{post.data.description}</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+				<a class="section__more" href="/blog">All posts &rarr;</a>
+			</section>
+
+			<!-- ============ RECOGNITION & OPEN SOURCE ============ -->
+			<section class="section" id="recognition" aria-labelledby="recognition-heading">
+				<header class="section__head">
+					<p class="eyebrow">04 — Beyond the day job</p>
+					<h2 id="recognition-heading">Recognition &amp; open source</h2>
+				</header>
+				<div class="grid-2">
+					<div class="block">
+						<h3 class="block__title">Hackathons</h3>
 						<ul class="plain-list">
 							<li>
-								<strong>Category Winner</strong> — Google Maps Platform Awards for <strong>Atlas Local</strong>.
+								<strong>Category Winner</strong> — Google Maps Platform Awards for
+								<strong>Atlas Local</strong>.
 							</li>
 							<li><strong>Finalist</strong> — Hackfest 2023, recognized by Showwcase.</li>
 						</ul>
-					</section>
-
-					<section class="block" id="open-source" aria-labelledby="opensource-heading">
-						<h2 id="opensource-heading">Open source</h2>
+					</div>
+					<div class="block">
+						<h3 class="block__title">Open source</h3>
 						<ul class="plain-list">
 							<li>
-								<strong>Core maintainer</strong> of official Bengali React docs (<a href="https://bn.react.dev">bn.react.dev</a>).
+								<strong>Core maintainer</strong> of the official Bengali React docs (<a
+									href="https://bn.react.dev">bn.react.dev</a
+								>).
 							</li>
 							<li><strong>Level 4 Hacktoberfest Contributor</strong> (2022–2024).</li>
-							<li>Open-sourced <strong>better-auth-hono</strong> (Dockerized JWT auth, adopted by 5+ teams).</li>
+							<li>Open-sourced <strong>better-auth-hono</strong> (adopted by 5+ teams).</li>
 						</ul>
-					</section>
+					</div>
+				</div>
+				<p class="education">
+					<strong>Education —</strong> National University of Bangladesh · BBA in Accounting
+					(expected 2026).
+				</p>
+			</section>
 
-					<section class="block" id="projects" aria-labelledby="projects-heading">
-						<h2 id="projects-heading">Projects</h2>
-						<ul class="plain-list">
-							<li>
-								<strong>RateSheet</strong> (2025) — real-time multi-tenant SaaS for garment production tracking &amp;
-								payroll; dynamic piece-rate + RBAC. <span class="muted">Next.js, TypeScript, Convex, Clerk, Tailwind</span>
-							</li>
-							<li>
-								<strong>MyLocalAI</strong> (2024) — on-device AI browser extension using Gemini Nano; local, private
-								storage. <span class="muted">TypeScript, React, Tailwind, Chrome AI API</span>
-							</li>
-							<li>
-								<strong>Blink Eye</strong> (2024) — cross-platform eye-care app. <span class="muted">TypeScript, Tauri, React, Rust</span>
-							</li>
-						</ul>
-					</section>
-
-					<section class="block" id="education" aria-labelledby="education-heading">
-						<h2 id="education-heading">Education</h2>
-						<p>
-							<strong>National University of Bangladesh</strong><br />
-							BBA in Accounting · Expected 2026
-						</p>
-					</section>
-
-					<section class="block" id="skills" aria-labelledby="skills-heading">
-						<h2 id="skills-heading">Skills</h2>
-						<dl class="skills">
-							<dt>Languages</dt>
-							<dd>JavaScript, TypeScript, Go, SQL, HTML, CSS, Shopify Liquid, Rust</dd>
-							<dt>Frontend</dt>
-							<dd>React.js, Next.js, Tauri, Webpack, Tailwind CSS, ShadCN, Vite</dd>
-							<dt>Backend</dt>
-							<dd>Node.js, Express.js, Go, Hono, Better Auth, Convex</dd>
-							<dt>Databases</dt>
-							<dd>PostgreSQL, MongoDB, SQLite</dd>
-							<dt>Security</dt>
-							<dd>JWT, AES-256, RBAC, Secure Licensing</dd>
-							<dt>Cloud &amp; DevOps</dt>
-							<dd>GCP (Cloud Run, Artifact Registry), AWS (CloudFront, S3, Bedrock, Lambda, EC2), Docker, CI/CD, Git, GitHub Actions</dd>
-						</dl>
-					</section>
-				</aside>
-			</div>
+			<!-- ============ SKILLS ============ -->
+			<section class="section" id="skills" aria-labelledby="skills-heading">
+				<header class="section__head">
+					<p class="eyebrow">05 — Toolbox</p>
+					<h2 id="skills-heading">Skills</h2>
+				</header>
+				<dl class="skills">
+					<div class="skills__row">
+						<dt>Languages</dt>
+						<dd>JavaScript, TypeScript, Go, SQL, HTML, CSS, Shopify Liquid, Rust</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Frontend</dt>
+						<dd>React, Next.js, Tauri, Webpack, Tailwind CSS, ShadCN, Vite</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Backend</dt>
+						<dd>Node.js, Express, Go, Hono, Better Auth, Convex</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Databases</dt>
+						<dd>PostgreSQL, MongoDB, SQLite</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Security</dt>
+						<dd>JWT, AES-256, RBAC, Secure Licensing</dd>
+					</div>
+					<div class="skills__row">
+						<dt>Cloud &amp; DevOps</dt>
+						<dd>
+							GCP (Cloud Run, Artifact Registry), AWS (CloudFront, S3, Bedrock, Lambda, EC2),
+							Docker, CI/CD, Git, GitHub Actions
+						</dd>
+					</div>
+				</dl>
+			</section>
 		</main>
 		<Footer />
 
 		<style>
 			.home {
-				display: grid;
-				gap: clamp(2rem, 1.5rem + 2vw, 4rem);
+				width: 100%;
+				max-width: 1080px;
+				padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) 1.25rem 1rem;
 			}
 
-			/* ---- Intro ---- */
-			.intro {
-				display: grid;
-				grid-template-columns: minmax(0, 1fr) minmax(180px, 300px);
-				gap: clamp(1.5rem, 1rem + 3vw, 3rem);
-				align-items: center;
-			}
-			.intro__text {
-				min-inline-size: 0;
-			}
+			/* ---------- Eyebrow / labels ---------- */
 			.eyebrow {
-				margin: 0 0 0.5rem;
-				color: var(--accent);
+				margin: 0 0 0.9rem;
+				font-family: var(--font-heading);
 				font-weight: 700;
 				text-transform: uppercase;
-				letter-spacing: 0.08em;
-				font-size: 0.8rem;
+				letter-spacing: 0.14em;
+				font-size: 0.72rem;
+				color: var(--accent);
 			}
-			.intro h1 {
-				margin: 0 0 0.5rem;
+
+			/* ---------- Hero ---------- */
+			.hero {
+				display: grid;
+				grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+				gap: clamp(1.5rem, 1rem + 4vw, 3.5rem);
+				align-items: center;
+				padding-block-end: clamp(3rem, 2rem + 4vw, 5rem);
+				border-block-end: 1px solid var(--line);
 			}
-			.lead {
+			.hero__intro {
+				min-inline-size: 0;
+			}
+			.hero__name {
+				margin: 0 0 1.1rem;
+				font-size: clamp(2.6rem, 1.8rem + 4vw, 4.6rem);
+				line-height: 0.98;
+				letter-spacing: -0.03em;
+			}
+			.hero__lead {
 				font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
-				max-inline-size: 60ch;
+				max-inline-size: 56ch;
+				margin: 0 0 1.75rem;
 			}
-			.intro__links {
+			.hero__lead strong {
+				color: var(--accent);
+			}
+			.hero__actions {
 				display: flex;
 				flex-wrap: wrap;
-				gap: 0.75rem;
-				margin-block: 1.25rem 0.75rem;
+				gap: 0.6rem;
+				margin-block-end: 1.5rem;
 			}
-			.button {
-				display: inline-block;
-				padding: 0.6em 1.1em;
-				border-radius: 8px;
-				background: var(--accent);
-				color: #fff;
-				text-decoration: none;
-				font-weight: 700;
-				border: 1px solid var(--accent);
-			}
-			.button:hover {
-				color: #fff;
-				background: var(--accent-dark);
-				border-color: var(--accent-dark);
-			}
-			.button--ghost {
-				background: transparent;
-				color: var(--accent-dark);
-				border-color: var(--gray-light);
-			}
-			.button--ghost:hover {
-				background: rgb(var(--gray-light));
-				color: var(--accent-dark);
-			}
-			.contact {
+			.hero__links {
 				list-style: none;
 				display: flex;
 				flex-wrap: wrap;
-				gap: 1rem;
+				gap: 1.25rem;
 				padding: 0;
 				margin: 0;
-				font-size: 0.95rem;
+				font-family: var(--font-heading);
+				font-size: 0.82rem;
+				letter-spacing: 0.02em;
+				text-transform: uppercase;
 			}
-
-			/* ---- Portrait ---- */
-			.portrait {
+			.hero__links a {
+				color: var(--muted);
+			}
+			.hero__links a:hover {
+				color: var(--accent);
+			}
+			.hero__portrait {
 				margin: 0;
+				justify-self: end;
 				inline-size: 100%;
 				max-inline-size: 300px;
 			}
-			.portrait img {
+			.hero__portrait :global(img) {
 				inline-size: 100%;
 				block-size: auto;
 				aspect-ratio: 1 / 1;
 				object-fit: cover;
-				border-radius: 12px;
+				border-radius: 16px;
+				border: 1px solid var(--line);
 				box-shadow: var(--box-shadow);
 				display: block;
 			}
-			.portrait figcaption {
-				font-size: 0.8rem;
-				color: rgb(var(--gray));
-				margin-block-start: 0.5rem;
-				text-align: center;
+
+			/* ---------- Sections ---------- */
+			.section {
+				padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+				border-block-end: 1px solid var(--line);
 			}
-			.portrait--hero {
-				justify-self: end;
+			.section:last-of-type {
+				border-block-end: none;
+			}
+			.section__head {
+				margin-block-end: 2rem;
+			}
+			.section h2 {
+				font-size: clamp(1.8rem, 1.4rem + 1.5vw, 2.6rem);
+				letter-spacing: -0.02em;
+				margin: 0;
 			}
 
-			/* ---- Two-column layout: experience left, side right ---- */
-			.home-grid {
+			/* ---------- Selected work list (static, React only filters) ---------- */
+			.wf__list {
+				list-style: none;
+				padding: 0;
+				margin: 0;
 				display: grid;
-				grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-				grid-template-areas: 'experience side';
-				gap: clamp(1.5rem, 1rem + 2vw, 3rem);
-				align-items: start;
+				gap: 0;
 			}
-			.experience {
-				grid-area: experience;
-				min-inline-size: 0;
+			.wf__item {
+				border-top: 1px solid var(--line);
 			}
-			.side {
-				grid-area: side;
-				display: grid;
-				gap: 1.5rem;
-				min-inline-size: 0;
+			.wf__item:last-child {
+				border-bottom: 1px solid var(--line);
+			}
+			.wf__link {
+				display: block;
+				padding: 1.5rem 0.25rem;
+				color: inherit;
+				text-decoration: none;
+				transition: background 0.15s ease, padding 0.15s ease;
+			}
+			.wf__link:hover {
+				background: var(--bg-subtle);
+				padding-inline: 1rem;
+				text-decoration: none;
+			}
+			.wf__row {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			.wf__title {
+				margin: 0;
+				font-size: 1.4rem;
+				font-weight: 700;
+				color: var(--ink);
+				transition: color 0.15s ease;
+			}
+			.wf__link:hover .wf__title {
+				color: var(--accent);
+			}
+			.wf__year {
+				font-family: var(--font-heading);
+				font-size: 0.85rem;
+				color: var(--muted);
+				flex: none;
+			}
+			.wf__role {
+				margin: 0.35rem 0 0.5rem;
+				font-weight: 600;
+				color: var(--muted);
+				font-size: 0.95rem;
+			}
+			.wf__desc {
+				margin: 0 0 0.9rem;
+				max-width: 62ch;
+				color: var(--ink);
+			}
+			.wf__tags {
+				list-style: none;
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4rem;
+				margin: 0;
+				padding: 0;
+			}
+			.wf__tag {
+				font-family: var(--font-heading);
+				font-size: 0.7rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--muted);
+				background: var(--bg-subtle);
+				border: 1px solid var(--line);
+				padding: 0.25em 0.6em;
+				border-radius: 999px;
 			}
 
-			/* ---- Section blocks ---- */
-			h2 {
-				font-size: 1.5rem;
-				border-block-end: 2px solid var(--accent);
-				padding-block-end: 0.35rem;
-				margin-block: 0 1rem;
-			}
-			.block h2 {
-				font-size: 1.2rem;
-			}
-			.block {
-				border-inline-start: 3px solid rgb(var(--gray-light));
-				padding-inline-start: 1rem;
-			}
-
-			/* ---- Experience timeline ---- */
+			/* ---------- Experience timeline ---------- */
 			.timeline {
 				list-style: none;
 				padding: 0;
 				margin: 0;
 				display: grid;
-				gap: 1.75rem;
+				gap: 0;
 			}
 			.role {
-				border-inline-start: 3px solid var(--accent);
-				padding-inline-start: 1rem;
+				display: grid;
+				grid-template-columns: 1fr auto;
+				grid-template-areas:
+					'title dates'
+					'org dates'
+					'meta dates';
+				gap: 0.15rem 1.5rem;
+				align-items: baseline;
+				padding: 1.4rem 0;
+				border-top: 1px solid var(--line);
 			}
-			.role header {
-				margin-block-end: 0.5rem;
+			.role:last-child {
+				border-bottom: 1px solid var(--line);
 			}
 			.role h3 {
+				grid-area: title;
 				margin: 0;
-				font-size: 1.1rem;
+				font-size: 1.2rem;
+			}
+			.role__meta {
+				color: var(--muted);
+				font-weight: 400;
 			}
 			.role__org {
-				margin: 0.15rem 0 0;
+				grid-area: org;
+				margin: 0;
 				font-weight: 700;
 				color: var(--accent);
+				font-family: var(--font-heading);
+				font-size: 0.85rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
 			}
 			.role__dates {
-				margin: 0.15rem 0 0;
-				color: rgb(var(--gray));
+				grid-area: dates;
+				margin: 0;
+				color: var(--muted);
+				font-family: var(--font-heading);
 				font-size: 0.85rem;
-			}
-			.role ul {
-				margin: 0.5rem 0 0;
-				padding-inline-start: 1.1rem;
-			}
-			.role li {
-				margin-block-end: 0.4rem;
+				text-align: right;
+				white-space: nowrap;
 			}
 
-			/* ---- Lists ---- */
+			/* ---------- Writing ---------- */
+			.writing {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+			}
+			.writing__item {
+				border-top: 1px solid var(--line);
+			}
+			.writing__item:last-child {
+				border-bottom: 1px solid var(--line);
+			}
+			.writing__link {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				grid-template-areas:
+					'title date'
+					'desc date';
+				gap: 0.3rem 1.5rem;
+				padding: 1.4rem 0.25rem;
+				color: inherit;
+				text-decoration: none;
+				transition: background 0.15s ease, padding 0.15s ease;
+			}
+			.writing__link:hover {
+				background: var(--bg-subtle);
+				padding-inline: 1rem;
+				text-decoration: none;
+			}
+			.writing__title {
+				grid-area: title;
+				font-family: var(--font-heading);
+				font-weight: 700;
+				font-size: 1.2rem;
+				color: var(--ink);
+				transition: color 0.15s ease;
+			}
+			.writing__link:hover .writing__title {
+				color: var(--accent);
+			}
+			.writing__date {
+				grid-area: date;
+				font-family: var(--font-heading);
+				font-size: 0.82rem;
+				color: var(--muted);
+				white-space: nowrap;
+			}
+			.writing__desc {
+				grid-area: desc;
+				color: var(--muted);
+				font-size: 0.95rem;
+				margin: 0;
+			}
+			.section__more {
+				display: inline-block;
+				margin-top: 1.5rem;
+				font-family: var(--font-heading);
+				font-size: 0.82rem;
+				letter-spacing: 0.06em;
+				text-transform: uppercase;
+				color: var(--ink);
+			}
+			.section__more:hover {
+				color: var(--accent);
+			}
+
+			/* ---------- Recognition grid ---------- */
+			.grid-2 {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: clamp(1.5rem, 1rem + 2vw, 3rem);
+			}
+			.block__title {
+				font-size: 1.1rem;
+				margin: 0 0 0.9rem;
+				padding-block-end: 0.4rem;
+				border-block-end: 2px solid var(--accent);
+			}
 			.plain-list {
 				list-style: none;
 				padding: 0;
 				margin: 0;
 				display: grid;
-				gap: 0.6rem;
+				gap: 0.7rem;
+				color: var(--ink);
 			}
-			.plain-list li {
-				padding-inline-start: 0;
-			}
-			.muted {
-				display: block;
-				color: rgb(var(--gray));
-				font-size: 0.85rem;
+			.education {
+				margin: 2rem 0 0;
+				padding: 1.25rem 1.25rem;
+				background: var(--bg-subtle);
+				border-radius: 12px;
+				font-size: 0.95rem;
 			}
 
-			/* ---- Skills ---- */
+			/* ---------- Skills ---------- */
 			.skills {
 				margin: 0;
 				display: grid;
-				gap: 0.5rem;
+				gap: 0;
+			}
+			.skills__row {
+				display: grid;
+				grid-template-columns: minmax(120px, 180px) 1fr;
+				gap: 1rem 1.5rem;
+				padding: 1rem 0;
+				border-top: 1px solid var(--line);
+				align-items: baseline;
+			}
+			.skills__row:last-child {
+				border-bottom: 1px solid var(--line);
 			}
 			.skills dt {
+				font-family: var(--font-heading);
 				font-weight: 700;
-				color: var(--accent-dark);
+				font-size: 0.85rem;
+				letter-spacing: 0.04em;
+				text-transform: uppercase;
+				color: var(--accent);
 			}
 			.skills dd {
-				margin: 0 0 0.5rem;
+				margin: 0;
+				color: var(--ink);
 			}
 
-			/* ---- Responsive ---- */
-			@media (max-width: 860px) {
-				.intro {
+			/* ---------- Responsive ---------- */
+			@media (max-width: 760px) {
+				.hero {
 					grid-template-columns: 1fr;
 				}
-				.portrait--hero {
+				.hero__portrait {
 					justify-self: start;
+					max-inline-size: 220px;
 				}
-				.home-grid {
+				.grid-2 {
+					grid-template-columns: 1fr;
+				}
+				.role,
+				.writing__link {
 					grid-template-columns: 1fr;
 					grid-template-areas:
-						'experience'
-						'side';
+						'title'
+						'org'
+						'meta'
+						'dates'
+						'desc';
 				}
-				.portrait {
-					max-inline-size: 240px;
+				.role__dates,
+				.writing__date {
+					text-align: left;
+					margin-top: 0.3rem;
+				}
+				.skills__row {
+					grid-template-columns: 1fr;
+					gap: 0.4rem;
 				}
 			}
 		</style>

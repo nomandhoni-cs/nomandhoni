@@ -6,7 +6,7 @@ import SocialLinks from './SocialLinks.astro';
 
 <header>
 	<nav>
-		<h2>
+		<h2 class="brand">
 			<a href="/">{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
@@ -17,35 +17,49 @@ import SocialLinks from './SocialLinks.astro';
 		<SocialLinks />
 	</nav>
 </header>
+
 <style>
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 50;
 		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		padding: 0 1.25em;
+		background: rgba(255, 255, 255, 0.82);
+		backdrop-filter: saturate(180%) blur(10px);
+		-webkit-backdrop-filter: saturate(180%) blur(10px);
+		border-bottom: 1px solid var(--line);
 	}
 	h2 {
 		margin: 0;
 		font-size: 1em;
 	}
-
-	h2 a,
-	h2 a.active {
+	.brand a {
 		text-decoration: none;
+		letter-spacing: -0.01em;
 	}
 	nav {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		gap: 1rem;
+		max-width: 1080px;
+		margin: 0 auto;
 	}
 	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+		padding: 1.1em 0.4em;
+		color: var(--ink);
+		border-bottom: 2px solid transparent;
 		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.15s ease, border-color 0.15s ease;
+	}
+	nav a:hover {
+		color: var(--accent);
 	}
 	nav a.active {
 		text-decoration: none;
+		color: var(--ink);
 		border-bottom-color: var(--accent);
 	}
 	.social-links,

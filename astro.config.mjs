@@ -2,7 +2,8 @@
 
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { defineConfig, fontProviders } from 'astro/config';
+import react from '@astrojs/react';
+import { defineConfig } from 'astro/config';
 
 import cloudflare from '@astrojs/cloudflare';
 import partytown from '@astrojs/partytown';
@@ -16,31 +17,20 @@ export default defineConfig({
 		sitemap(),
 		// Runs third-party scripts (add type="text/partytown" to a script tag) in a web worker.
 		partytown(),
-	],
-	fonts: [
-		// Headings — Pairing 17 from Figma's font-pairings list. Clean, professional sans.
-		{
-			provider: fontProviders.google(),
-			name: 'Roboto',
-			cssVariable: '--font-heading',
-			weights: [400, 700],
-			styles: ['normal'],
-			subsets: ['latin'],
-			formats: ['woff2'],
-			fallbacks: ['sans-serif'],
-		},
-		// Body — Pairing 17. Warm, readable serif for portfolio + long-form blog posts.
-		{
-			provider: fontProviders.google(),
-			name: 'Lora',
-			cssVariable: '--font-body',
-			weights: [400, 700],
-			styles: ['normal', 'italic'],
-			subsets: ['latin'],
-			formats: ['woff2'],
-			fallbacks: ['Georgia', 'serif'],
-		},
+		// React islands power the interactive homepage widgets (work filter, copy-email).
+		react(),
 	],
 	// Deploy to Cloudflare Workers — https://docs.astro.build/en/guides/integrations-guide/cloudflare/
 	adapter: cloudflare(),
+	vite: {
+		// Guarantee a single React instance so React islands hydrate without an
+		// "Invalid hook call" when the Cloudflare dev worker renders them.
+		resolve: {
+			dedupe: ['react', 'react-dom', 'react-dom/client'],
+		},
+		ssr: {
+			noExternal: ['react', 'react-dom', '@astrojs/react'],
+		},
+	},
 });
+

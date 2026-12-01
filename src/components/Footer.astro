@@ -4,27 +4,48 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} Abdullah Al Noman. All rights reserved.
-	<SocialLinks />
+	<div class="footer__inner">
+		<p class="footer__copy">
+			&copy; {today.getFullYear()} Abdullah Al Noman. Built with Astro &amp; React.
+		</p>
+		<SocialLinks />
+	</div>
 </footer>
+
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
+		margin-top: 4rem;
+		padding: 2.5em 1.25em 4em;
+		background: var(--bg);
+		border-top: 1px solid var(--line);
+		color: var(--muted);
+	}
+	.footer__inner {
+		max-width: 1080px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1em;
 		text-align: center;
+	}
+	.footer__copy {
+		margin: 0;
+		font-family: var(--font-heading);
+		font-size: 0.8rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
 	}
 	.social-links {
 		display: flex;
 		justify-content: center;
 		gap: 1em;
-		margin-top: 1em;
 	}
 	.social-links a {
 		text-decoration: none;
-		color: rgb(var(--gray));
+		color: var(--muted);
 	}
 	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+		color: var(--accent);
 	}
 </style>
