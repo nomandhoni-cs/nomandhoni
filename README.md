@@ -1,63 +1,54 @@
-# Astro Starter Kit: Blog
+# nomandhoni
 
-```sh
-npm create astro@latest -- --template blog
-```
+Personal portfolio and blog of **Abdullah Al Noman** — full-stack software engineer and
+founder based in Bangladesh.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Built with **Astro 7** (fully static), **Cloudflare Workers**, and MDX. Styling is
+hand-written CSS driven by design tokens in `src/styles/global.css`. Interactive bits
+(copy-email, share bar, work filter) are progressive-enhancement vanilla JS — no client
+framework runtime.
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-├── public/
+├── public/                 # favicons
 ├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
+│   ├── assets/             # portrait, fonts, generated blog thumbnails
+│   ├── components/         # Astro components (static-first)
+│   ├── content/blog/       # markdown / MDX posts
+│   ├── data/portfolio.ts   # single source of truth for résumé data
+│   ├── layouts/            # BlogPost layout
+│   ├── pages/              # routes (/, /about, /blog, /blog/[...slug])
+│   ├── styles/global.css   # design tokens + base elements + buttons
+│   └── consts.ts           # site title / description
+├── docs/standards/         # frontend + blog-thumbnail standards
 ├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+└── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+All commands are run from the project root:
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+| Command         | Action                                      |
+| :-------------- | :------------------------------------------ |
+| `npm run dev`   | Start the dev server at `localhost:4321`    |
+| `npm run build` | Build the production site to `./dist/`      |
+| `npm run preview` | Preview the production build             |
+| `npm run check` | Type-check every `.astro`/`.ts` file        |
 
-Any static assets, like images, can be placed in the `public/` directory.
+`scripts/run-astro.mjs` is a small shim that bypasses Astro 7's Node `>=22.23.4` version
+check on machines that ship a slightly older Node.
 
-## 🧞 Commands
+## Standards
 
-All commands are run from the root of the project, from a terminal:
+- `docs/standards/frontend.md` — design tokens, layout primitives, components, and the
+  static-first conventions to follow when adding a route.
+- `docs/standards/blog-thumbnails.md` — palette, style, prompt template, and file
+  conventions for AI-generated blog thumbnails.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Content
 
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- Blog posts live in `src/content/blog/` and are typed by `src/content.config.ts`.
+- Portfolio facts (experience, projects, education, skills) live in
+  `src/data/portfolio.ts` — import them, don't duplicate them.

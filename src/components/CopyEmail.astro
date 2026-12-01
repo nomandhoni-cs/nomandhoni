@@ -1,0 +1,55 @@
+---
+// Static-first copy-email control. The button is plain HTML; the progressive
+// enhancement script in BaseHead performs the clipboard copy. Without JS the
+// <noscript> fallback renders a mailto link.
+interface Props {
+	email: string;
+}
+
+const { email } = Astro.props;
+---
+
+<div class="copy-email">
+	<button
+		type="button"
+		class="btn btn--ghost copy-email"
+		data-copy-link={email}
+		aria-label={`Copy email address ${email}`}
+	>
+		<svg
+			class="copy-email__icon"
+			width="16"
+			height="16"
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+			aria-hidden="true"
+		>
+			<rect x="9" y="9" width="11" height="11" rx="2" />
+			<path d="M5 15V5a2 2 0 0 1 2-2h10" />
+		</svg>
+		<span data-copy-label>{email}</span>
+	</button>
+	<noscript>
+		<a class="btn btn--ghost" href={`mailto:${email}`}>{email}</a>
+	</noscript>
+</div>
+
+<style>
+	.copy-email {
+		display: inline-flex;
+	}
+	.copy-email.is-copied {
+		color: var(--accent-ink);
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+	.copy-email.is-copied:hover {
+		color: var(--accent-ink);
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+</style>

@@ -1,0 +1,82 @@
+---
+// Static-first work filter. Chips are plain HTML; a tiny delegated script
+// (bundled with this component) toggles the [data-wf-item] elements.
+interface Props {
+	tags: string[];
+}
+
+const { tags } = Astro.props;
+---
+
+<div class="wf__filters" role="group" aria-label="Filter work by discipline">
+	{
+		tags.map((tag, i) => (
+			<button
+				type="button"
+				class:list={['wf__chip', { 'is-active': i === 0 }]}
+				data-filter={tag}
+				aria-pressed={i === 0}
+			>
+				{tag}
+			</button>
+		))
+	}
+</div>
+
+<style>
+	.wf__filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin: 0 0 2rem;
+	}
+	.wf__chip {
+		font-family: var(--font-heading);
+		font-size: 0.78rem;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		padding: 0.45em 0.9em;
+		border-radius: 999px;
+		border: 1px solid var(--line);
+		background: var(--bg);
+		color: var(--muted);
+		cursor: pointer;
+		transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+	}
+	.wf__chip:hover {
+		color: var(--ink);
+		border-color: var(--ink);
+	}
+	.wf__chip.is-active {
+		background: var(--ink);
+		border-color: var(--ink);
+		color: #fff;
+	}
+	.wf__chip:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 2px;
+	}
+</style>
+
+<script>
+	document.addEventListener('click', (event: MouseEvent) => {
+		const target = event.target;
+		if (!(target instanceof Element)) return;
+		const chip = target.closest<HTMLElement>('[data-filter]');
+		if (!chip) return;
+
+		const filter = chip.dataset.filter;
+		const group = chip.closest<HTMLElement>('.wf__filters');
+		group?.querySelectorAll<HTMLElement>('[data-filter]').forEach((other) => {
+			const active = other === chip;
+			other.classList.toggle('is-active', active);
+			other.setAttribute('aria-pressed', String(active));
+		});
+
+		document.querySelectorAll<HTMLElement>('[data-wf-item]').forEach((item) => {
+			const tags = (item.dataset.tags || '').split(',').filter(Boolean);
+			const matches = filter !== undefined && (filter === 'All' || tags.includes(filter));
+			item.hidden = !matches;
+		});
+	});
+</script>
