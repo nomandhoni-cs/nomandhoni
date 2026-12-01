@@ -9,8 +9,8 @@ import partytown from '@astrojs/partytown';
 
 // https://astro.build/config
 export default defineConfig({
-	// Replace with your real domain — used for canonical URLs, RSS, and the sitemap.
-	site: 'https://example.com',
+	// Production site — used for canonical URLs, RSS, OG, and the sitemap.
+	site: 'https://creator.blinkeye.app',
 	integrations: [
 		mdx(),
 		sitemap(),
